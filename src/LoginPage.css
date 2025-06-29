@@ -218,15 +218,18 @@
   }
 }
 
-@media (max-width: 600px) {
-  .login-root {
-    min-height: unset;
+@media (max-width: 900px) {
+  .login-illustration{
+    display: none;
   }
+
+
   .login-illustration {
     min-height: 100px;
     padding: 8px 0;
   }
   .login-form-container {
+    margin: 60px;
     padding: 18px 4vw 12px 4vw;
     border-radius: 0 0 12px 12px;
   }
