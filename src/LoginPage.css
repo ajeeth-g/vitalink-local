@@ -252,4 +252,167 @@
     gap: 10px;
     margin-bottom: 10px;
   }
+}
+
+/* --- Custom Login Layout --- */
+.custom-login-root {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f9fb;
+}
+.login-left-panel {
+  flex: 1;
+  background: #101e4b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 50vw;
+  padding: 0 2vw;
+}
+.login-terms-title {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 40px;
+  text-align: center;
+}
+.login-welcome-card {
+  background: #eaf6ff;
+  color: #1a2a4f;
+  border-radius: 14px;
+  padding: 32px 28px 24px 28px;
+  box-shadow: 0 4px 24px rgba(16,30,75,0.08);
+  max-width: 420px;
+  width: 100%;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.login-welcome-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.login-welcome-desc {
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.login-progress-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.login-progress-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b6c6e6;
+  display: inline-block;
+}
+.login-progress-dots .dot.active {
+  background: #3b82f6;
+}
+.login-next-btn {
+  background: #b6c6e6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 48px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.login-next-btn:hover {
+  background: #3b82f6;
+}
+
+.login-right-panel {
+  flex: 1;
+  background: #f7f9fb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 50vw;
+  padding: 0 2vw;
+}
+.login-vitalink-logo {
+  width: 180px;
+  margin-bottom: 18px;
+  margin-top: 24px;
+}
+.login-illustration-img {
+  width: 320px;
+  max-width: 90vw;
+  margin-bottom: 32px;
+}
+.login-who-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: #222b45;
+  text-align: center;
+}
+.login-role-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 320px;
+}
+.login-role-btn {
+  padding: 14px 0;
+  border-radius: 12px;
+  border: 2px solid #b6c6e6;
+  background: #fff;
+  color: #b6c6e6;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.login-role-btn.patient {
+  border: 2px solid #b6c6e6;
+  color: #b6c6e6;
+  background: #fff;
+}
+.login-role-btn.patient:hover {
+  background: #eaf6ff;
+  color: #3b82f6;
+  border: 2px solid #3b82f6;
+}
+.login-role-btn.specialist {
+  background: #b6c6e6;
+  color: #fff;
+  border: 2px solid #b6c6e6;
+}
+.login-role-btn.specialist:hover {
+  background: #3b82f6;
+  border: 2px solid #3b82f6;
+}
+
+@media (max-width: 900px) {
+  .custom-login-root {
+    flex-direction: column;
+  }
+  .login-left-panel, .login-right-panel {
+    min-width: 100vw;
+    padding: 24px 0;
+  }
+  .login-welcome-card {
+    max-width: 95vw;
+  }
+  .login-vitalink-logo {
+    width: 120px;
+  }
+  .login-illustration-img {
+    width: 200px;
+  }
+  .login-role-btns {
+    max-width: 95vw;
+  }
 } 
