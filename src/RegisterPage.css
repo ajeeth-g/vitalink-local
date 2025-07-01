@@ -1,0 +1,217 @@
+/* Root container */
+.register-root {
+  display: flex;
+  height: 100vh;
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f6fbfd;
+}
+
+/* Left Panel */
+.register-left-panel {
+  flex: 1;
+  background: #14235b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 350px;
+}
+
+.register-terms-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.register-welcome-card {
+  background: #eaf6ff;
+  color: #14235b;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  max-width: 400px;
+  text-align: left;
+}
+
+.register-welcome-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.register-welcome-desc {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.register-progress-dots {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.register-progress-dots .dot {
+  height: 10px;
+  width: 10px;
+  margin: 0 4px;
+  background-color: #b3c6e6;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.register-progress-dots .dot.active {
+  background-color: #14235b;
+}
+
+.register-next-btn {
+  width: 100%;
+  padding: 0.8rem 0;
+  background: #a6c3e6;
+  color: #14235b;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.register-next-btn:hover {
+  background: #7fa7d6;
+}
+
+/* Right Panel */
+.register-right-panel {
+  flex: 1;
+  background: #f6fbfd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 350px;
+  position: relative;
+}
+
+.register-vitalink-logo {
+  width: 160px;
+  margin-bottom: 2.5rem;
+}
+
+.register-form {
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  background: none;
+}
+
+.register-label {
+  font-size: 1rem;
+  color: #14235b;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.register-input-group {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #dbeafe;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.register-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  color: #14235b;
+  padding: 0.5rem 0;
+}
+
+.register-scan-icon,
+.register-eye-icon {
+  font-size: 1.2rem;
+  color: #b3c6e6;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 0.8rem 0;
+  background: #a6c3e6;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+}
+
+.register-btn:hover {
+  background: #7fa7d6;
+}
+
+.register-login-link {
+  margin-top: 1rem;
+  color: #7a8ca3;
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.register-login-link a {
+  color: #4b7fd6;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.2rem;
+}
+
+.register-social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.register-social-icon {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 0.7rem 1rem;
+  font-size: 1.5rem;
+  color: #4b7fd6;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.register-social-icon:hover {
+  background: #eaf6ff;
+  box-shadow: 0 4px 16px rgba(75,127,214,0.08);
+}
+
+@media (max-width: 900px) {
+  .register-root {
+    flex-direction: column;
+  }
+  .register-left-panel, .register-right-panel {
+    min-width: unset;
+    width: 100%;
+    padding: 2rem 0;
+  }
+  .register-welcome-card {
+    max-width: 90vw;
+  }
+  .register-form {
+    max-width: 90vw;
+  }
+} 
