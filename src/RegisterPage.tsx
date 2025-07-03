@@ -27,6 +27,11 @@ export default function RegisterPage() {
       <div className="register-right-panel">
         <img src="/Logo.svg" alt="Vitalink Logo" className="register-vitalink-logo" />
         <form className="register-form">
+          <label htmlFor="contact" className="register-label">Email or Phone Number</label>
+          <div className="register-input-group">
+            <input id="contact" type="text" placeholder="you@email.com or 07xx" className="register-input" />
+            <span className="register-eye-icon"><Mail size={20} /></span>
+          </div>
           <label htmlFor="nin" className="register-label">Your NIN (identification number)</label>
           <div className="register-input-group">
             <input id="nin" type="text" placeholder="07xx" className="register-input" />
