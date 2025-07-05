@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import LoginPage from './LoginPage';
-import RegisterPage from './RegisterPage';
-import ForgotPasswordPage from './ForgotPasswordPage';
-import ResetPasswordPage from './ResetPasswordPage';
+import LoginPage from './components/Auth/LoginPage/LoginPage';
+import RegisterPage from './components/Auth/RegisterPage/RegisterPage';
+import ForgotPasswordPage from './components/Auth/ForgotPasswordPage/ForgotPasswordPage';
+import ResetPasswordPage from './components/Auth/ResetPasswordPage/ResetPasswordPage';
 
 export default function App() {
   const [page, setPage] = useState<'login' | 'register' | 'forgot' | 'reset'>('login');

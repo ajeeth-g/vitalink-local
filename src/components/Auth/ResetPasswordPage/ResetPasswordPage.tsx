@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './LoginPage.css';
+import '../LoginPage/LoginPage.css';
 
 export default function ResetPasswordPage({ onBack }: { onBack: () => void }) {
   const [password, setPassword] = useState('');
