@@ -1,0 +1,34 @@
+import Button from '../components/Button';
+import Logo from '../components/Logo';
+
+export default function Registered() {
+
+    return (
+        <div className='grid grid-cols-1 md:grid-cols-2 h-screen'>
+            {/* LEFT PANEL */}
+            <div className='bg-[#14235c] hidden md:block md:col-span-1 flex flex-col items-center justify-center p-16'></div>
+
+            {/* RIGHT PANEL */}
+            <div className='bg-[#edf8f9] col-span-1 flex flex-col py-16'>
+                <div className='flex flex-col items-center justify-evenly h-full w-full'>
+                    <Logo />
+                    <div className='flex flex-col items-center md:w-2/3'>
+                        <p className='mb-4 text-sm'>You have been successfully registered!</p>
+                        <img src="/Registered.svg" alt="People" />
+                        <p className='text-sm text-center mt-8 w-2/3'>You can log in to your account and start working with medical records</p>
+                        <div className='flex flex-col gap-2 w-full px-8 mt-8'>
+                            <Button onClick={() => {}} variant='primary' className='w-full'>
+                                <img width={18} height={18} src="/Person.svg" alt="Patient" />
+                                <span>Create my medical file now</span>
+                            </Button>
+                            <Button onClick={() => {}} variant='secondary' className='w-full'>
+                                <img width={18} height={18} src="/Medical.svg" alt="Specialist" />
+                                <span>Create my medical file later</span>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+} 

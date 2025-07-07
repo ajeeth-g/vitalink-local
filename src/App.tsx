@@ -1,29 +1,22 @@
-import { useState } from 'react';
-import LoginPage from './components/Auth/LoginPage/LoginPage';
-import RegisterPage from './components/Auth/RegisterPage/RegisterPage';
-import ForgotPasswordPage from './components/Auth/ForgotPasswordPage/ForgotPasswordPage';
-import ResetPasswordPage from './components/Auth/ResetPasswordPage/ResetPasswordPage';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import NotFound from './pages/NotFound';
+import UserType from './pages/UserType';
+import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import Registered from './pages/Registered';
 
 export default function App() {
-  const [page, setPage] = useState<'login' | 'register' | 'forgot' | 'reset'>('login');
-
   return (
     <div style={{width:'100vw' ,height:'100vh'}}>
-      {page === 'login' && (
-        <LoginPage
-          onRegister={() => setPage('register')}
-          onForgotPassword={() => setPage('reset')}
-        />
-      )}
-      {page === 'register' && (
-        <RegisterPage />
-      )}
-      {page === 'forgot' && (
-        <ForgotPasswordPage onBack={() => setPage('login')} />
-      )}
-      {page === 'reset' && (
-        <ResetPasswordPage onBack={() => setPage('login')} />
-      )}
+      <Routes>
+        <Route path="/" element={<UserType />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/registered" element={<Registered />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }
