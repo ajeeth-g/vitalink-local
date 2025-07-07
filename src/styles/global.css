@@ -1,8 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
 
 @layer base {
+    html {
+        font-family: 'Roboto', sans-serif;
+    }
+    
     h1 {
         @apply text-8xl font-bold text-black;
     }
@@ -20,11 +23,11 @@
     }
 
     h5 {
-        @apply text-xl font-bold text-black;
+        @apply text-xl font-normal text-black;
     }
 
     h6 {
-        @apply text-lg font-bold text-black;
+        @apply text-lg font-normal text-black;
     }
 
     p {
