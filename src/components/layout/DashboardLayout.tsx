@@ -48,12 +48,14 @@ export default function DashboardLayout() {
   ];
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-full min-h-screen">
       <Sidebar>
-        <div className="flex flex-col w-full h-full justify-between">
+        <div className="flex flex-col w-full justify-between overlay">
           <div className='flex flex-col gap-4'>
             {/* LOGO */}
-            <div className='h-16'></div>
+            <div className='flex justify-center items-center'>
+              <img src="/Logo.svg" alt="Vitalink Logo" />
+            </div>
 
             {/* MAIN NAVIGATION */}
             <div className='flex flex-col gap-2'>
