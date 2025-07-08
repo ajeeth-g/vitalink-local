@@ -1,4 +1,4 @@
-export default function Appointment() {
+export default function Document() {
     return (
         <div className="flex items-center justify-center h-full">
             <p>Documents</p>

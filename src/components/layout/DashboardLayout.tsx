@@ -1,10 +1,13 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
-import Logo from '../Logo';
 import NavigationItem from '../widgets/NavigationItem';
+import { useState } from 'react';
 
 export default function DashboardLayout() {
+
+  const navigate = useNavigate();
+  const [selectedPath, setSelectedPath] = useState('/dashboard');
 
   const mainNavigationItems = [
     {
@@ -47,22 +50,33 @@ export default function DashboardLayout() {
     },
   ];
 
+  const handleNavigation = (path: string) => {
+    navigate(path);
+    setSelectedPath(path);
+  }
+
   return (
     <div className="flex h-full min-h-screen">
       <Sidebar>
-        <div className="flex flex-col w-full justify-between overlay">
+        <div className="flex flex-col w-full h-screen justify-between overlay">
           <div className='flex flex-col gap-4'>
             {/* LOGO */}
-            <div className='flex justify-center items-center'>
-              <img src="/Logo.svg" alt="Vitalink Logo" />
+            <div className='flex justify-between items-center p-2'>
+              <Link to='/dashboard'>
+                <div className='flex items-center justify-start'>
+                    <img src="/minLogo.svg" alt="Vitalink Min Logo" />
+                    <span>Hello, Ismael Diallo!</span>
+                </div>
+              </Link>
+              <img src='/menu.svg' alt='Menu' />
             </div>
 
             {/* MAIN NAVIGATION */}
             <div className='flex flex-col gap-2'>
               {mainNavigationItems.map((item) => (
-                <Link to={item.path} key={item.label}>
-                  <NavigationItem icon={item.icon} label={item.label} />
-                </Link>
+                <div onClick={() => handleNavigation(item.path)} key={item.label}>
+                  <NavigationItem isSelected={item.path === selectedPath} icon={item.icon} label={item.label} />
+                </div>
               ))}
             </div>
           </div>
@@ -70,9 +84,9 @@ export default function DashboardLayout() {
           {/* FOOTER */}
           <div className='flex flex-col gap-2'>
             {footerNavigationItems.map((item) => (
-              <Link to={item.path} key={item.label}>
-                <NavigationItem icon={item.icon} label={item.label} />
-              </Link>
+              <div onClick={() => handleNavigation(item.path)} key={item.label}>
+                <NavigationItem isSelected={item.path === selectedPath} icon={item.icon} label={item.label} />
+              </div>
             ))}
           </div>
         </div>
