@@ -5,6 +5,14 @@ import UserType from './pages/UserType';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import Registered from './pages/Registered';
+import Home from './pages/dashboard/Home';
+import DashboardLayout from './components/layout/DashboardLayout';
+import Appointment from './pages/dashboard/Appointment';
+import Document from './pages/dashboard/Document';
+import Messages from './pages/dashboard/Message';
+import Account from './pages/dashboard/Account';
+import Setting from './pages/dashboard/Setting';
+import Help from './pages/dashboard/Help';
 
 export default function App() {
   return (
@@ -16,6 +24,17 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/registered" element={<Registered />} />
         <Route path="*" element={<NotFound />} />
+
+        {/* Dashboard */}
+        <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<Home />} />
+          <Route path='/dashboard/appointments' element={<Appointment />} />
+          <Route path='/dashboard/documents' element={<Document />} />
+          <Route path='/dashboard/messages' element={<Messages />} />
+          <Route path='/dashboard/account' element={<Account />} />
+          <Route path='/dashboard/help' element={<Help />} />
+          <Route path='/dashboard/settings' element={<Setting />} />
+        </Route>
       </Routes>
     </div>
   );
