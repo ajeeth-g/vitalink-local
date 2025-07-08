@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
 import NavigationItem from '../widgets/NavigationItem';
@@ -9,9 +9,6 @@ export default function DashboardLayout() {
 
   const navigate = useNavigate();
   const location = useLocation();
-  
-  const [selectedPath, setSelectedPath] = useState(location.pathname);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const mainNavigationItems = [
     {
@@ -53,11 +50,25 @@ export default function DashboardLayout() {
       path: '/dashboard/settings',
     },
   ];
+  
+  const [selectedPath, setSelectedPath] = useState(location.pathname);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [selectedNavigationItem, setSelectedNavigationItem] = useState(mainNavigationItems[0]);
 
-  const handleNavigation = (path: string) => {
-    navigate(path);
-    setSelectedPath(path);
+  const handleNavigation = (navigationItem: any) => {
+    navigate(navigationItem.path);
+    setSelectedPath(navigationItem.path);
+    setSelectedNavigationItem(navigationItem);
   }
+
+  // Collapse sidebar on mobile and expand on desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth < 768) {
+      setIsSidebarCollapsed(true);
+    } else {
+      setIsSidebarCollapsed(false);
+    }
+  });
 
   return (
     <div className="flex h-full min-h-screen">
@@ -76,7 +87,7 @@ export default function DashboardLayout() {
             {/* MAIN NAVIGATION */}
             <div className='flex flex-col gap-2'>
               {mainNavigationItems.map((item) => (
-                <div onClick={() => handleNavigation(item.path)} key={item.label}>
+                <div onClick={() => handleNavigation(item)} key={item.label}>
                   <NavigationItem isCollapsed={isSidebarCollapsed} isSelected={item.path === selectedPath} icon={item.icon} label={item.label} />
                 </div>
               ))}
@@ -86,7 +97,7 @@ export default function DashboardLayout() {
           {/* FOOTER */}
           <div className='flex flex-col gap-2'>
             {footerNavigationItems.map((item) => (
-              <div onClick={() => handleNavigation(item.path)} key={item.label}>
+              <div onClick={() => handleNavigation(item)} key={item.label}>
                 <NavigationItem isCollapsed={isSidebarCollapsed} isSelected={item.path === selectedPath} icon={item.icon} label={item.label} />
               </div>
             ))}
@@ -94,8 +105,8 @@ export default function DashboardLayout() {
         </div>
       </Sidebar>
       <div className="flex flex-col flex-1">
-        <Navbar />
-        <main className="flex-1 p-6 overflow-auto bg-white p-2">
+        <Navbar label={selectedNavigationItem.label} />
+        <main className="flex-1 p-6 overflow-auto bg-white">
           <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-2">
             <Outlet />
           </div>
