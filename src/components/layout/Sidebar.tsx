@@ -1,21 +1,14 @@
+interface SidebarProps {
+    children: React.ReactNode;
+    isCollapsed: boolean;
+}
 
-export default function Sidebar({ children }: { children: React.ReactNode }) {
-    const closeSidebar = () => {
-        document.getElementById("mobileSidebar")?.classList.add("hidden");
-        document.getElementById("overlay")?.classList.add("hidden");
-    };
+export default function Sidebar({ children, isCollapsed }: SidebarProps) {
     return (
-        <>
-            <div
-                id="overlay"
-                className="hidden fixed inset-0 "
-                onClick={closeSidebar}
-            ></div>
-            <div className="hidden lg:block bg-[#edf8f9] w-64 h-full" id="mobileSidebar">
-                <div className="flex items-center justify-center" onClick={closeSidebar}>
-                    {children}
-                </div>
+        <div className={`lg:block bg-[#edf8f9] transition-all duration-300 h-full ${isCollapsed ? 'w-16' : 'w-64'}`}>
+            <div className="flex items-center justify-center">
+                {children}
             </div>
-        </>
+        </div>
     );
 }
