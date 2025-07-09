@@ -12,27 +12,27 @@ export default function DashboardLayout() {
   const mainNavigationItems = [
     {
       label: 'Welcome',
-      icon: <Icon width={25} height={25} src="/search.svg" alt="Search" />,
+      icon: <Icon className='w-8 h-8' src="/search.svg" alt="Search" />,
       path: '/dashboard',
     },
     {
       label: 'Appointment',
-      icon: <Icon width={25} height={25} src="/calendar.svg" alt="Appointments" />,
+      icon: <Icon className='w-8 h-8' src="/calendar.svg" alt="Appointments" />,
       path: '/dashboard/appointments',
     },
     {
       label: 'Document',
-      icon: <Icon width={25} height={25} src="/folder.svg" alt="Documents" />,
+      icon: <Icon className='w-8 h-8' src="/folder.svg" alt="Documents" />,
       path: '/dashboard/documents',
     },
     {
       label: 'Message',
-      icon: <Icon width={25} height={25} src="/envelope.svg" alt="Messages" />,
+      icon: <Icon className='w-8 h-8' src="/envelope.svg" alt="Messages" />,
       path: '/dashboard/messages',
     },
     {
       label: 'Account',
-      icon: <Icon width={25} height={25} src="/profile.svg" alt="Profile" />,
+      icon: <Icon className='w-8 h-8' src="/profile.svg" alt="Profile" />,
       path: '/dashboard/account',
     },
   ];
@@ -40,12 +40,12 @@ export default function DashboardLayout() {
   const footerNavigationItems = [
     {
       label: 'Help',
-      icon: <Icon width={25} height={25} src="/question.svg" alt="Help" />,
+      icon: <Icon className='w-8 h-8' src="/question.svg" alt="Help" />,
       path: '/dashboard/help',
     },
     {
       label: 'Settings',
-      icon: <Icon width={25} height={25} src="/settings.svg" alt="Settings" />,
+      icon: <Icon className='w-8 h-8' src="/settings.svg" alt="Settings" />,
       path: '/dashboard/settings',
     },
   ];
@@ -106,8 +106,8 @@ export default function DashboardLayout() {
       </Sidebar>
       <div className="flex flex-col flex-1">
         <Navbar label={selectedNavigationItem.label} />
-        <main className="flex-1 p-2 overflow-auto bg-white">
-          <div className="flex flex-col gap-4 w-full h-full  p-2">
+        <main className="flex-1 p-3 overflow-auto bg-white">
+          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-4">
             <Outlet />
           </div>
         </main>

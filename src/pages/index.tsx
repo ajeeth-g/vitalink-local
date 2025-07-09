@@ -18,6 +18,8 @@ export { default as Account } from './dashboard/Account';
 export { default as Setting } from './dashboard/Setting';
 export { default as Help } from './dashboard/Help';
 
-export { default as AppointmentHome } from './dashboard/AppointmentHome';
+export { default as AppointmentHome } from './dashboard/appointments/AppointmentHome';
 export { default as AppointmentLayout } from './dashboard/AppointmentLayout';
 export { default as Speciality } from './dashboard/specialitySearch';
+
+export * as Appointments from './dashboard/appointments';
