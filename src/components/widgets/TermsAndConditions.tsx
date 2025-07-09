@@ -1,6 +1,4 @@
-import Card from "../Card";
-import Button from "../Button";
-import CardCarousel from "../ui/CardCarousel";
+import { Card, CardCarousel } from "@/components/ui";
 
 export default function TermsAndConditions() {
     return (

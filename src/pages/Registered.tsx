@@ -1,6 +1,5 @@
-import Button from '../components/Button';
-import Logo from '../components/Logo';
-import TermsAndConditions from '../components/widgets/TermsAndConditions';
+import { Button } from '@/components/ui';
+import { Logo, TermsAndConditions } from '@/components/widgets';
 
 export default function Registered() {
 

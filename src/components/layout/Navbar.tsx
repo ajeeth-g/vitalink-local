@@ -1,4 +1,4 @@
-import Icon from "../widgets/Icon";
+import { Icon, Logout } from "@/components/widgets";
 
 interface NavbarProps {
     label: string;
@@ -15,9 +15,7 @@ export default function Navbar({ label }: NavbarProps) {
                 <div className="rounded-full flex items-center justify-center">
                     <Icon width={32} height={32} src="/avatar.svg" alt="Avatar" />
                 </div>
-                <div className="rounded-full p-2">
-                    <Icon src="/logout.svg" alt="Logout" />
-                </div>
+                <Logout />
             </div>
         </div>
     );
