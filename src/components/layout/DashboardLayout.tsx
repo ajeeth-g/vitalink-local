@@ -18,7 +18,7 @@ export default function DashboardLayout() {
     {
       label: 'Appointment',
       icon: <img src="/calendar.svg" alt="Appointments" />,
-      path: '/dashboard/appointments',
+      path: '/dashboard/appointment',
     },
     {
       label: 'Document',

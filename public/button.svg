@@ -1,0 +1,24 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24.9291 14.817C24.9291 21.5163 19.3862 26.948 12.5497 26.948C5.71313 26.948 0.166992 21.5163 0.166992 14.817C0.166992 8.11773 5.70995 2.68604 12.5465 2.68604C19.383 2.68604 24.926 8.11773 24.926 14.817H24.9291Z" fill="url(#paint0_radial_116_25966)" style={{ mixBlendMode: "multiply" }} />
+                        <path d="M28.4497 12.6461C28.4497 19.3454 22.9067 24.7771 16.0702 24.7771C9.23364 24.7771 3.6875 19.3454 3.6875 12.6461C3.6875 5.94684 9.23046 0.515137 16.067 0.515137C22.9035 0.515137 28.4465 5.94684 28.4465 12.6461H28.4497Z" fill="url(#paint1_radial_116_25966)" style={{ mixBlendMode: "multiply" }} />
+                        <path d="M29.8316 17.2214C29.8316 23.8099 24.3364 29.1517 17.5589 29.1517C10.7813 29.1517 5.28613 23.8099 5.28613 17.2214C5.28613 10.633 10.7813 5.28809 17.5589 5.28809C24.3364 5.28809 29.8316 10.6299 29.8316 17.2184V17.2214Z" fill="url(#paint2_radial_116_25966)" style={{ mixBlendMode: "multiply" }} />
+                        <path d="M26.7036 14.8919C26.7036 20.6069 21.9247 25.2405 16.0305 25.2405C10.1363 25.2405 5.35742 20.6069 5.35742 14.8919C5.35742 9.17684 10.1363 4.54053 16.0305 4.54053C21.9247 4.54053 26.7036 9.17418 26.7036 14.8892V14.8919Z" fill="url(#paint3_radial_116_25966)" />
+                        <defs>
+                            <radialGradient id="paint0_radial_116_25966" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(8.37655 0.456049) scale(38.2 37.4332)">
+                                <stop stop-color="#B6B7EB" />
+                                <stop offset="1" stop-color="#5160DE" />
+                            </radialGradient>
+                            <radialGradient id="paint1_radial_116_25966" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(27.4231 -2.24431) scale(33.2641 32.5964)">
+                                <stop stop-color="#98AFF4" />
+                                <stop offset="1" stop-color="#255AF5" />
+                            </radialGradient>
+                            <radialGradient id="paint2_radial_116_25966" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(34.4729 24.7135) scale(34.663 33.6958)">
+                                <stop stop-color="#005BFF" stop-opacity="0.08" />
+                                <stop offset="1" stop-color="white" />
+                            </radialGradient>
+                            <radialGradient id="paint3_radial_116_25966" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(5.35742 20.0655) rotate(-21.3349) scale(22.9166 23.4955)">
+                                <stop stop-color="white" />
+                                <stop offset="1" stop-color="#005BFF" />
+                            </radialGradient>
+                        </defs>
+                    </svg>

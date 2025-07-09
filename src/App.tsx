@@ -13,6 +13,8 @@ import Messages from './pages/dashboard/Message';
 import Account from './pages/dashboard/Account';
 import Setting from './pages/dashboard/Setting';
 import Help from './pages/dashboard/Help';
+import Speciality from './pages/dashboard/specialitySearch';
+import AppointmentLayout from './pages/dashboard/AppointmentLayout';
 
 export default function App() {
   return (
@@ -28,7 +30,8 @@ export default function App() {
         {/* Dashboard */}
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Home />} />
-          <Route path='/dashboard/appointments' element={<Appointment />} />
+          <Route path='/dashboard/appointment/*' element={<AppointmentLayout />} />
+          <Route path="/dashboard/speciality" element={<Speciality />} />
           <Route path='/dashboard/documents' element={<Document />} />
           <Route path='/dashboard/messages' element={<Messages />} />
           <Route path='/dashboard/account' element={<Account />} />
