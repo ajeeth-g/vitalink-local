@@ -1,12 +1,15 @@
 import Button from '../components/Button';
 import Logo from '../components/Logo';
+import TermsAndConditions from '../components/widgets/TermsAndConditions';
 
 export default function Registered() {
 
     return (
         <div className='grid grid-cols-1 md:grid-cols-2 h-screen'>
             {/* LEFT PANEL */}
-            <div className='bg-[#14235c] hidden md:block md:col-span-1 flex flex-col items-center justify-center p-16'></div>
+            <div className='bg-[#14235c] hidden md:block md:col-span-1 flex flex-col items-center justify-between p-40'>
+                <TermsAndConditions />
+            </div>
 
             {/* RIGHT PANEL */}
             <div className='bg-[#edf8f9] col-span-1 flex flex-col py-16'>
