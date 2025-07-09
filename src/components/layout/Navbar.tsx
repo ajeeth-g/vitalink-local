@@ -1,30 +1,23 @@
-export default function Navbar() {
+import Icon from "../widgets/Icon";
 
-    const toggleSidebar = () => {
-        const sidebar = document.getElementById("mobileSidebar");
-        const overlay = document.getElementById("overlay");
+interface NavbarProps {
+    label: string;
+}
 
-        sidebar?.classList.remove("hidden");
-        overlay?.classList.remove("hidden");
-    };
-
+export default function Navbar({ label }: NavbarProps) {
     return (
-        <div className="bg-[#edf8f9] h-16">
-            <div className="lg:hidden md:block flex justify-center" onClick={toggleSidebar}>
-                <svg
-                    className="w-6 h-6 text-blue-800"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M4 6h16M4 12h16M4 18h16"
-                    />
-                </svg>
+        <div className="bg-[#edf8f9] h-16 flex justify-between items-center p-6">
+            <span className="text-lg font-bold">{label}</span>
+            <div className="flex gap-3">
+                <div className="rounded-full bg-white p-2">
+                    <Icon src="/Bell.svg" alt="Bell" />
+                </div>
+                <div className="rounded-full flex items-center justify-center">
+                    <Icon width={32} height={32} src="/avatar.svg" alt="Avatar" />
+                </div>
+                <div className="rounded-full p-2">
+                    <Icon src="/logout.svg" alt="Logout" />
+                </div>
             </div>
         </div>
     );
