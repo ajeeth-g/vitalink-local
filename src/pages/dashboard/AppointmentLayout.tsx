@@ -3,6 +3,8 @@ import Breadcrumb from "./breacrumb";
 import AppointmentHome from "./AppointmentHome";
 import Speciality from "./specialitySearch";
 import SpecialityProfile from "./specialistProfile";
+import MakingAppointment from "./makingAppointment";
+import Category from "./category";
 
 export default function AppointmentLayout() {
   const breadcrumbItems = [
@@ -18,6 +20,9 @@ export default function AppointmentLayout() {
         <Route path="appointmentlist" element={<AppointmentHome />} />
         <Route path="speciality" element={<Speciality />} />
         <Route path="specialityProfile" element={<SpecialityProfile />} />
+        <Route path="makingappointment" element={<MakingAppointment />} />
+        <Route path="category" element={<Category />} />
+
       </Routes>
     </div>
   );

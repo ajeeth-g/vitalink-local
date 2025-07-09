@@ -64,8 +64,8 @@ export default function DashboardLayout() {
             <div className='flex justify-between items-center p-2'>
               <Link to='/dashboard'>
                 <div className='flex items-center justify-start'>
-                    <img src="/minLogo.svg" alt="Vitalink Min Logo" />
-                    <span>Hello, Ismael Diallo!</span>
+                  <img src="/minLogo.svg" alt="Vitalink Min Logo" />
+                  <span>Hello, Ismael Diallo!</span>
                 </div>
               </Link>
               <img src='/menu.svg' alt='Menu' />
@@ -94,7 +94,7 @@ export default function DashboardLayout() {
       <div className="flex flex-col flex-1">
         <Navbar />
         <main className="flex-1 p-6 overflow-auto bg-white p-2">
-          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-2">
+          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-2 overflow-y-auto overflow-x-hidden">
             <Outlet />
           </div>
         </main>
