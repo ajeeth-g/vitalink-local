@@ -1,6 +1,5 @@
-import Button from '../components/Button';
-import Input from '../components/Input';
-import Logo from '../components/Logo';
+import { Button, Input } from "@/components/ui";
+import { Logo } from "@/components/widgets";
 
 export default function ForgotPassword() {
 

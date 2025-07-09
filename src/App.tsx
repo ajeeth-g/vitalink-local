@@ -1,18 +1,10 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login';
-import NotFound from './pages/NotFound';
-import UserType from './pages/UserType';
-import Register from './pages/Register';
-import ForgotPassword from './pages/ForgotPassword';
-import Registered from './pages/Registered';
-import Home from './pages/dashboard/Home';
-import DashboardLayout from './components/layout/DashboardLayout';
-import Appointment from './pages/dashboard/Appointment';
-import Document from './pages/dashboard/Document';
-import Messages from './pages/dashboard/Message';
-import Account from './pages/dashboard/Account';
-import Setting from './pages/dashboard/Setting';
-import Help from './pages/dashboard/Help';
+import { Routes, Route } from 'react-router-dom';
+import {
+  Login, UserType, Register, ForgotPassword,
+  Registered, NotFound, Home, Appointment, Document,
+  Messages, Account, Setting, Help
+} from '@/pages';
+import { DashboardLayout } from '@/components/layout';
 
 export default function App() {
   return (
