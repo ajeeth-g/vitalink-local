@@ -1,3 +1,5 @@
+import Popup from "reactjs-popup";
+
 interface GenderOption {
     label: string;
 
@@ -99,24 +101,47 @@ export default function ConfirmAppointment() {
                     </div>
                 </div>
 
-               
+
             </div>
 
             <div className="flex mt-6 gap-4 ">
-                    <button className="flex w-full  rounded-2xl  text-[#14235C] py-2 px-4 ml-2 mb-2 justify-center items-center bg-[#bfd4e9]">
-                        <div>
-                            <img src="/cancel_appointment.svg" alt="Add" className="w-5 h-5" />
-                        </div>
-                        <div className="flex items-center mx-2 text-[15px] sm:text-[15px] tracking-wide">Cancel this appointment</div>
-                    </button>
 
-                    <button className="flex w-full  rounded-2xl border-2 border-blue-200 text-[#14235C] py-3 px-4 justify-center items-center shadow-lg  mr-2 mb-2" >
-                        <div>
-                            <img src="/confirm_appointment.svg" alt="Add" className="w-5 h-5" />
+                <button className="flex w-full rounded-2xl text-[#14235C] py-2 px-4 ml-2 mb-2 justify-center items-center bg-[#bfd4e9]">
+                    <div>
+                        <img src="/cancel_appointment.svg" alt="Add" className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center mx-2 text-[15px] sm:text-[15px] tracking-wide">
+                        Cancel this appointment
+                    </div>
+                </button>
+
+                <Popup
+                    trigger={
+                        <button className="flex w-full  rounded-2xl border-2 border-blue-200 text-[#14235C] py-3 px-4 justify-center items-center shadow-lg  mr-2 mb-2" >
+                            <div>
+                                <img src="/confirm_appointment.svg" alt="Add" className="w-5 h-5" />
+                            </div>
+                            <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Confirm this appointment</div>
+                        </button>
+                    }
+                    modal
+                    closeOnDocumentClick
+                    overlayStyle={{ background: 'rgba(0, 0, 0, 0.4)' }}
+                    contentStyle={{ borderRadius: '10px', width: '40%', height: '40%', padding: 0 }} // <-- Remove any default background or padding
+                >
+                    <div className="bg-[#bfd4e9] w-full h-full rounded-[10px] flex flex-col justify-center items-center p-4">
+                        <img src="/booked_appointment.svg" alt="Add" className="mb-4" />
+                        <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide text-center">
+                            You're booked for an appointment! Don't forget to prepare if necessary.
                         </div>
-                        <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Confirm this appointment</div>
-                    </button>
-                </div>
+                    </div>
+                </Popup>
+            </div>
+
+
+            <div className="flex items-center justify-center">
+
+            </div>
         </>
 
     )
