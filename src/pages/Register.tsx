@@ -22,7 +22,7 @@ export default function Register() {
 
         setTimeout(() => {
             setIsRegisterBtnLoading(false);
-            navigate('/registered');
+            navigate('/verify-otp');
         }, 2000);
     }
 
