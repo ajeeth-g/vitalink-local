@@ -15,6 +15,12 @@ export default function ForgotPassword() {
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors }, watch } = useForm<ForgotPasswordForm>();
 
+    const [passwordVisible, setPasswordVisible] = useState(false);
+    const [passwordFieldType, setPasswordFieldType] = useState<'password' | 'text'>('password');
+
+    const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
+    const [confirmPasswordFieldType, setConfirmPasswordFieldType] = useState<'password' | 'text'>('password');
+
     const [isUpdatePasswordBtnLoading, setIsUpdatePasswordBtnLoading] = useState(false);
 
     const onSubmit = () => {
@@ -105,11 +111,16 @@ export default function ForgotPassword() {
                         <form className='w-full' onSubmit={handleSubmit(onSubmit)}>
                             <Input 
                                 label='New password' 
-                                type='password' 
+                                type={passwordFieldType} 
                                 {...register('password', { 
                                     required: 'Password is required', 
                                     validate: validatePassword 
-                                })} 
+                                })}
+                                suffixIcon={<Icon width={15} src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
+                                onSuffixClick={() => {
+                                    setPasswordVisible(!passwordVisible);
+                                    setPasswordFieldType(passwordFieldType === 'password' ? 'text' : 'password');
+                                }}
                             />
                             <div className='flex gap-1 items-center mt-2'>
                                 <span className={`text-xs ${errors.password ? 'text-red-500 underline' : 'text-gray-600'}`}>Mandatory requirements for a secure password</span>
@@ -154,11 +165,16 @@ export default function ForgotPassword() {
 
                             <Input 
                                 label='Confirm password' 
-                                type='password' 
+                                type={confirmPasswordFieldType} 
                                 {...register('confirmPassword', { 
                                     required: 'Confirm password is required', 
                                     validate: validateConfirmPassword 
-                                })} 
+                                })}
+                                suffixIcon={<Icon width={15} src={confirmPasswordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
+                                onSuffixClick={() => {
+                                    setConfirmPasswordVisible(!confirmPasswordVisible);
+                                    setConfirmPasswordFieldType(confirmPasswordFieldType === 'password' ? 'text' : 'password');
+                                }}
                             />
                             {errors.confirmPassword && <span className='text-xs text-red-500'>{errors.confirmPassword.message}</span>}
 

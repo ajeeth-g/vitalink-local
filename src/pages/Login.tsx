@@ -15,6 +15,8 @@ export default function Login() {
     const navigate = useNavigate();
     
     const [isLoginBtnLoading, setIsLoginBtnLoading] = useState(false);
+    const [passwordVisible, setPasswordVisible] = useState(false);
+    const [passwordFieldType, setPasswordFieldType] = useState<'password' | 'text'>('password');
 
     const onSubmit = (data: LoginFormData) => {
         console.log(data);
@@ -71,7 +73,12 @@ export default function Login() {
 
                             <Input
                                 label='Your password'
-                                type='password'
+                                type={passwordFieldType}
+                                suffixIcon={<Icon width={15} src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
+                                onSuffixClick={() => {
+                                    setPasswordVisible(!passwordVisible);
+                                    setPasswordFieldType(passwordFieldType === 'password' ? 'text' : 'password');
+                                }}
                                 {...register('password', { required: 'Password is required' })}
                             />
                             {errors.password && <span className='text-xs text-red-500'>{errors.password.message}</span>}
