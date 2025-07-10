@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Logo, TermsAndConditions } from '@/components/widgets';
+import { Icon, Logo, TermsAndConditions } from '@/components/widgets';
 import { Button, Input } from '@/components/ui';
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
@@ -78,7 +78,11 @@ export default function Login() {
 
 
                             <div className='flex justify-start w-full'>
-                                <Link className='text-xs text-gray-400 mt-2' to={'/forgot-password'}>Forgot password?</Link>
+                                <Link className='text-xs text-gray-400 mt-2' to={'/forgot-password'}>
+                                    <div className='flex gap-1 items-center'>
+                                        Forgot password? <Icon width={12} src='/info.svg' alt='info' />
+                                    </div>
+                                </Link>
                             </div>
                             <Button type='submit' variant='primary' className='w-full mt-8 mb-1' isLoading={isLoginBtnLoading}>
                                 <span>Login</span>
