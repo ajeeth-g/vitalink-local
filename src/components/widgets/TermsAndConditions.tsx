@@ -8,8 +8,8 @@ export default function TermsAndConditions() {
             </div>
             <div className='w-full'>
                 <CardCarousel
-                    autoPlay={false}
-                    autoPlayInterval={4000}
+                    autoPlay={true}
+                    autoPlayInterval={6000}
                     showDots={true}
                 >
                     <Card className="h-60">
