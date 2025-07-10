@@ -1,10 +1,12 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Breadcrumb from "./breacrumb";
-import AppointmentHome from "./AppointmentHome";
-import Speciality from "./specialitySearch";
-import SpecialityProfile from "./specialistProfile";
-import MakingAppointment from "./makingAppointment";
-import Category from "./category";
+import AppointmentHome from "./Appointment/AppointmentHome";
+import Speciality from "./Appointment/specialitySearch";
+import SpecialityProfile from "./Appointment/specialistProfile";
+import MakingAppointment from "./Appointment/makingAppointment";
+import Category from "./Appointment/category";
+import DateAppointment from "./Appointment/dateAppointment";
+import ConfirmAppointment from "./Appointment/confirmAppointment";
 
 export default function AppointmentLayout() {
   const breadcrumbItems = [
@@ -22,7 +24,8 @@ export default function AppointmentLayout() {
         <Route path="specialityProfile" element={<SpecialityProfile />} />
         <Route path="makingappointment" element={<MakingAppointment />} />
         <Route path="category" element={<Category />} />
-
+        <Route path="dateappointment" element={<DateAppointment />} />
+        <Route path="confirm" element={<ConfirmAppointment />} />
       </Routes>
     </div>
   );

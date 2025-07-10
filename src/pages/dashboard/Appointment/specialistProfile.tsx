@@ -1,5 +1,41 @@
 import { useNavigate } from "react-router-dom";
 
+interface GenderOption {
+    label: string;
+
+}
+
+const genderOptions: GenderOption[] = [
+    {
+        label: 'General '
+
+    },
+    {
+        label: 'Infant',
+
+    },
+    {
+        label: 'Infant',
+
+    },
+    {
+        label: 'Child',
+
+    },
+    {
+        label: 'Consultation',
+
+    },
+    {
+        label: 'Medicine Follow-up',
+
+    },
+    {
+        label: 'First general',
+
+    },
+];
+
 export default function SpecialityProfile() {
     const navigate = useNavigate();
 
@@ -16,10 +52,10 @@ export default function SpecialityProfile() {
                     </div>
 
                     <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
-                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold">
+                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
                             Dr. Ftoumata Binta Balade
                         </div>
-                        <div className="text-gray-400 text-sm mb-2">General Practitioner</div>
+                        <div className="text-gray-400 text-sm mb-2 tracking-wide">General Practitioner</div>
                         <button className="w-full sm:w-64 mt-3 rounded-lg text-white bg-blue-300 py-2 px-4" onClick={handleMakeAppointment}>
                             + Make an appointment
                         </button>
@@ -32,90 +68,93 @@ export default function SpecialityProfile() {
                 </div>
             </div>
 
-
-
             <div className="flex flex-col lg:flex-row gap-6 border-[3px] border-gray-200 bg-white rounded-xl p-5">
-                {/* Address Section */}
                 <div className="flex-1 mb-4 lg:mb-0">
                     <div className="flex gap-4 items-center">
                         <img src="/address.png" className="w-5 h-5" alt="icon" />
-                        <div className="text-[18px] lg:text-[20px] text-[#14235C]">Addresses</div>
+                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Addresses</div>
                     </div>
-                    <div className="text-[16px] lg:text-[20px] text-[#14235C] mt-3">
+                    <div className="text-[15px] lg:text-[15px] text-[#14235C] mt-3 tracking-wide">
                         Ignace Deen Hospital, Republic Avenue, Conakry, Guinea
                     </div>
                 </div>
 
-                {/* Phone & Working Hours Section */}
                 <div className="flex-1">
                     <div className="flex flex-col gap-4">
-                        {/* Phone */}
                         <div className="flex gap-4 items-center">
                             <img src="/phone.png" className="w-5 h-5" alt="icon" />
-                            <div className="text-[18px] lg:text-[20px] text-[#14235C]">Phone:</div>
-                            <div className="text-[15px] text-[#14235C]">+224652587445</div>
+                            <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Phone:</div>
+                            <div className="text-[15px] text-[#14235C] tracking-wide">+224652587445</div>
                         </div>
 
-                        {/* Working Hours */}
                         <div className="flex gap-4 items-center">
                             <img src="/time.png" className="w-5 h-5" alt="icon" />
-                            <div className="text-[18px] lg:text-[20px] text-[#14235C]">Working Hours:</div>
-                            <div className="text-[15px] text-[#14235C]">From 8 a.m. to 6 p.m.</div>
+                            <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Working Hours:</div>
+                            <div className="text-[15px] text-[#14235C] tracking-wide">From 8 a.m. to 6 p.m.</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-
-
-
-            <div className="flex flex-col lg:flex-row gap-6 border-[3px] border-gray-200 bg-white rounded-xl p-5 mt-5" >
-                {/* Address Section */}
-                <div className="flex-1 mb-4 lg:mb-0">
+            <div className="flex flex-col lg:flex-row  border-[3px] border-gray-200 bg-white rounded-xl p-5 mt-5 lg:grid grid-cols-2 gap-4" >
+                <div className="flex-1 mb-4 lg:mb-0 ">
                     <div className="flex gap-4 items-center">
                         <img src="/address.png" className="w-5 h-5" alt="icon" />
-                        <div className="text-[18px] lg:text-[20px] text-[#14235C]">Prensentation</div>
+                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Prensentation</div>
                     </div>
-                    <div className="text-[15px] lg:text-[20px] text-[#14235C] mt-3">
+                    <div className="text-[15px] lg:text-[15px] text-[#14235C] mt-3 tracking-wide">
                         I have extensive experience in my field, providing high-quality services to my patients. I graduated from renowned educational institutions and completed continuing education courses, which allows me to apply modern treatment methods. My approach to patients is to listen carefully, taking into account their individual characteristics, and offer the most effective solution. I strive to build trusting relationships
                     </div>
-                    <button
-                        className="w-full sm:w-32 rounded-lg border-2 border-[#d2d7e8] py-2 px-4 text-sm sm:text-base text-center text-[#14235C]"
-                    >
-                        Genearl Practioner
-                    </button>
-
-
-
+                    <div className="flex flex-wrap gap-4">
+                        {genderOptions.map((option) => (
+                            <div>
+                                <button
+                                    className=" sm:w-32 rounded-2xl border-2 border-[#d2d7e8] py-2 px-4 text-text-[15px] sm:text-[15px] text-center text-[#14235C] tracking-wide"
+                                >
+                                    {option.label}
+                                </button>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
-                {/* Phone & Working Hours Section */}
                 <div className="">
                     <div className="flex flex-col gap-4">
-                        {/* Phone */}
                         <div className=" gap-4 items-center">
                             <div className="flex gap-4 items-center">
                                 <img src="/address.png" className="w-5 h-5" alt="icon" />
-                                <div className="text-[18px] lg:text-[20px] text-[#14235C]">Language of Communication</div>
+                                <div className="text-[18px] lg:text-[15px] text-[#14235C] tracking-wide">Language of Communication</div>
                             </div>
-                            <button
-                                className="w-full sm:w-32 rounded-lg border-2 border-[#d2d7e8] py-2 px-4 text-sm sm:text-base text-center text-[#14235C]"
-                            >
-                                Genearl Practioner
-                            </button>
+                            <div className="flex flex-wrap gap-4">
+                                {genderOptions.map((option) => (
+                                    <div>
+                                        <button
+                                            className=" sm:w-32 rounded-2xl border-2 border-[#d2d7e8] py-2 px-4 text-[15px] sm:text-[15px] text-center text-[#14235C] tracking-wide"
+                                        >
+                                            {option.label}
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+
                         </div>
 
-                        {/* Working Hours */}
                         <div className=" gap-4 items-center">
                             <div className="flex gap-4 items-center">
                                 <img src="/address.png" className="w-5 h-5" alt="icon" />
-                                <div className="text-[18px] lg:text-[20px] text-[#14235C]">Payments methods</div>
+                                <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Payments methods</div>
                             </div>
-                            <button
-                                className="w-full sm:w-32 rounded-lg border-2 border-[#d2d7e8] py-2 px-4 text-sm sm:text-base text-center text-[#14235C]"
-                            >
-                                Genearl Practioner
-                            </button>
+                            <div className="flex flex-wrap gap-4">
+                                {genderOptions.map((option) => (
+                                    <div>
+                                        <button
+                                            className=" sm:w-32 rounded-2xl border-2 border-[#d2d7e8] py-2 px-4 text-[15px] sm:text-[15px] text-center text-[#14235C] tracking-wide"
+                                        >
+                                            {option.label}
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>

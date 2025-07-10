@@ -94,7 +94,7 @@ export default function DashboardLayout() {
       <div className="flex flex-col flex-1">
         <Navbar />
         <main className="flex-1 p-6 overflow-auto bg-white p-2">
-          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-2 overflow-y-auto overflow-x-hidden">
+          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-2 overflow-y-auto overflow-x-hidden relative">
             <Outlet />
           </div>
         </main>

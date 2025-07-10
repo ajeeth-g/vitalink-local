@@ -13,7 +13,7 @@ import Messages from './pages/dashboard/Message';
 import Account from './pages/dashboard/Account';
 import Setting from './pages/dashboard/Setting';
 import Help from './pages/dashboard/Help';
-import Speciality from './pages/dashboard/specialitySearch';
+import Speciality from './pages/dashboard/Appointment/specialitySearch';
 import AppointmentLayout from './pages/dashboard/AppointmentLayout';
 
 export default function App() {
