@@ -10,6 +10,10 @@ export default function UserType() {
         navigate('/login?type=patient');
     }
 
+    const handleSpecialistClick = () => {
+        navigate('/login?type=specialist');
+    }
+
     return (
         <div className='grid grid-cols-1 md:grid-cols-2 h-screen'>
             {/* LEFT PANEL */}
@@ -29,7 +33,7 @@ export default function UserType() {
                                 <img width={18} height={18} src="/Person.svg" alt="Patient" />
                                 <span>I am a patient</span>
                             </Button>
-                            <Button onClick={() => {}} variant='primary' className='w-full'>
+                            <Button onClick={handleSpecialistClick} variant='primary' className='w-full'>
                                 <img width={18} height={18} src="/Medical.svg" alt="Specialist" />
                                 <span>I am a specialist</span>
                             </Button>
