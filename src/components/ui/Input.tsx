@@ -10,7 +10,7 @@ export interface InputProps {
     type?: string;
 }
 
-export default function Input({ className, placeholder, value, onChange, label, id, type }: InputProps) {
+export default function Input({ className, placeholder, value, onChange, label, id, type, ...rest }: InputProps) {
     const [inputValue, setInputValue] = useState(value);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,6 +28,7 @@ export default function Input({ className, placeholder, value, onChange, label, 
                 onChange={handleChange}
                 id={id}
                 type={type}
+                {...rest}
             />
         </div>
     );
