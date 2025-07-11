@@ -64,15 +64,16 @@ export default function Login() {
                     <div className='flex flex-col items-center w-4/5 md:w-2/3'>
                         <form className='w-full' onSubmit={handleSubmit(onSubmit)}>
                             <Input
-                                label='Your NIN or Passport Number'
+                                label='NIN/Passport Number'
                                 type='text'
-                                placeholder=''
+                                placeholder='Your NIN or Passport Number'
                                 {...register('nin', { required: 'NIN or Passport is required', validate: validateNINOrPassport })}
                             />
                             {errors.nin && <span className='text-xs text-red-500'>{errors.nin.message}</span>}
 
                             <Input
-                                label='Your password'
+                                label='Password'
+                                placeholder='Your password'
                                 type={passwordFieldType}
                                 suffixIcon={<Icon width={15} src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
                                 onSuffixClick={() => {
