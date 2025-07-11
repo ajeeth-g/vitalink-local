@@ -8,32 +8,38 @@ interface BreadcrumbItem {
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
     <>
-    <div className="flex  items-center space-x-2 ">
-      {items.map((item, index) => (
-        <div key={index} className="flex items-center space-x-2">
-          {item.to ? (
-            <Link to={item.to} className=" flex items-center space-x-1">
-              {index === 0 && (
-                <img src="/icons8-home.svg" alt="Home" className="w-5 h-5" />
+      <div className="flex  items-center w-[928px] h-[36px] ">
+        {items.map((item, index) => (
+          <div key={index} className="flex items-center gap-[8px] w-[188px] h-[24px]">
+            {item.to ? (
+              <Link to={item.to} className="">
+                <div className=" flex w-[71px] h-[24px] gap-[8px] items-center">
+                  <div className=" w-[24px] h-[24px]">
+                    <img src="/home.svg" alt="Home" />
+                  </div >
+                  <div className="w-[39px] h-[21px] text-[14px] font-[400] text-[#14235C]">
+                    {item.name}
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <div className="w-[85px] h-[21px] gap-[8px]">
+                {item.name}
+              </div>
+            )}
+            <div className="w-[16px] h-[16px]">
+              {index < items.length - 1 && (
+                <div className="text-[#667085]">
+                <img src="/chevron-right.svg" alt="Arrow" className="" />
+                </div>
               )}
-              <span>{item.name}</span>
-            </Link>
-          ) : (
-            <span className="text-gray-400 flex items-center space-x-1">
-              {index === 0 && (
-                <img src="/icons8-home.svg" alt="Home" className="w-5 h-5" />
-              )}
-              <span>{item.name}</span>
-            </span>
-          )}
-          {index < items.length - 1 && (
-            <img src="/chevron-right.svg" alt="Arrow" className="w-2 h-2 text-gray-400" />
-          )}
-        </div>
-      ))}
-     
-    </div>
-     <div className="border-1 border-gray-200 mb-5 mt-5"></div>
-     </>
+            </div>
+
+          </div>
+        ))}
+
+      </div>
+      <div className="border-1 border-gray-200 mb-5 mt-5"></div>
+    </>
   );
 }

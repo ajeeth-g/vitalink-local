@@ -15,22 +15,28 @@ export default function AppointmentHome() {
 
     return (
         <div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 mt-4">
-                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-4 ">
+                <div className="flex w-[222px] h-[52px] gap-[10px] ">
                     <button
-                        className={`w-full sm:w-32 rounded-lg ${option === 'toCome' ? 'bg-blue-950 text-white' : ''
-                            } border-2 border-gray-600 text-gray-400 py-2 px-4`}
+                        className={`w-[106px] h-[48px] ${option === 'toCome' ? 'bg-[#A9C7DD] text-white' : ''
+                            } pr-[24px] pl-[24px] pt-[10px] pb-[10px] text-[14px] rounded-[10px] gap-[8px] border-[2px] border-[#A9C7DD]`}
                         onClick={() => setOption('toCome')}
                     >
-                        To come
+                        <div className="w-[58px] h-[20px] text-[#93AFA8]">
+                            To come
+
+                        </div>
                     </button>
 
                     <button
-                        className={`w-full sm:w-32 rounded-lg text-gray-400 ${option === 'passes' ? 'bg-blue-950 text-white' : 'border-2 border-gray-600'
-                            } py-2 px-4`}
+                        className={`w-[106px] h-[48px] ${option != 'toCome' ? 'bg-[#A9C7DD] text-white' : ''
+                            } pr-[24px] pl-[24px] pt-[10px] pb-[10px] text-[14px] rounded-[10px] gap-[8px] border-[2px] border-[#A9C7DD]`}
                         onClick={() => setOption('passes')}
                     >
-                        Passes
+                        <div className="w-[58px] h-[20px] text-[#93AFA8]">
+                            Passes
+
+                        </div>
                     </button>
                 </div>
 
@@ -43,28 +49,33 @@ export default function AppointmentHome() {
             </div>
 
             <>
-                <div className="w-full max-w-md rounded-lg overflow-hidden shadow-lg mt-5">
-                    <div className="flex flex-col sm:flex-row sm:justify-around bg-blue-200 py-2 px-3 gap-2 sm:gap-0">
-                        <div className="flex items-center justify-center sm:justify-start">
-                            <img src="/calendar-fill.svg" alt="Date Icon" className="w-5 h-5" />
-                            <div className="mx-2 text-sm">
+                <div className="card rounded-lg overflow-hidden shadow-lg top-[136px] w-[455px] h-[283.5px]">
+                    <div className="flex w-[455px] h-[48px] bg-[#90B0D8B2] gap-[40px] pl-[15px] items-center">
+                        <div className="flex  w-[235px] h-[24px]  gap-[12px]">
+                            <div className="w-[20px] h-[20px] ">
+                                <img src="/card_calendar.svg" alt="Date Icon" />
+                            </div>
+                            <div className=" text-[16px] w-[203px] h-[24px] text-[#14235C] font-[500] ">
                                 {moment(new Date()).format('dddd, MMMM Do')}
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-center">
-                            <img src="/clock.svg" alt="Time Icon" className="w-4 h-4" />
-                            <div className="mx-1 text-sm tracking-wide">14h15</div>
+                        <div className="flex w-[74px] h-[20px] gap-[14px]">
+                            <div className="w-[20px] h-[20px]  gap-[12px]">
+                                <img src="/clock.svg" alt="Time Icon" />
+                            </div>
+                            <div className="w-[44px] h-[20px] font-[500] text-[#14235C] text-[14px] tracking-wide">
+                                14h15
+
+                            </div>
                         </div>
 
-                        <div className="flex items-center justify-center">
+                        <div className="flex items-center">
                             <Popup
                                 trigger={
-                                    <img
-                                        src="/three-dots-vertical.svg"
-                                        alt="More Options"
-                                        className="w-4 h-4 cursor-pointer"
-                                    />
+                                    <div className="w-[50px] h-[48px] text-[#14235C] flex items-center justify-center">
+                                        <img src="/three-dots-vertical.svg" alt="More Options" />
+                                    </div>
                                 }
                                 modal
                                 closeOnDocumentClick
@@ -73,47 +84,62 @@ export default function AppointmentHome() {
                             >
                                 <div className="p-4 space-y-2 text-sm">
                                     <div className="tracking-wide">View prescription</div>
-                                    <div className="border border-gray-200"></div>
                                     <div className="tracking-wide">View history</div>
                                 </div>
                             </Popup>
                         </div>
                     </div>
 
-                    <div className="px-4 py-4">
-                        <div className="flex items-start gap-4">
-                            <div className="rounded-full w-14 h-14 overflow-hidden flex-shrink-0">
-                                <img src="/profile.svg" alt="Profile" className="w-full h-full object-cover" />
-                            </div>
-                            <div>
-                                <div className="font-bold text-md text-[#14235C] tracking-wide">
-                                    Dr. Ftoumata Binta Balade
-                                </div>
-                                <div className="text-gray-400 text-sm tracking-wide">General Practitioner</div>
-                            </div>
+                    <div className="flex  gap-[12px] pt-[10px] pr-[16px] pb-[10px] pl-[16px]">
+                        <div className="rounded-full ">
+                            <img src="/profile.svg" alt="Profile" className="w-[40px] h-[40px]" />
                         </div>
-
-                        <p className="text-gray-700 text-sm mt-4 tracking-wide">
-                            Type of consultation: General medicine follow-up consultation
-                        </p>
+                        <div className="flex flex-col w-[236px] h-[44px] ">
+                            <div className=" text-[#14235C] tracking-wide font-[500] text-[16px]">
+                                Dr. Ftoumata Binta Balade
+                            </div>
+                            <div className="text-[14px] text-[#93AFA8] tracking-wide">General Practitioner</div>
+                        </div>
                     </div>
+                    <div className=" w-[455px] h-[172px] pt-[8px] pb-[8px] pl-[16px] pr-[16px] gap-[8px]">
+                        <div className="tracking-wide text-[#14235C] w-[423px] h-[62px] font-[500] text-[16px] pt-[10px] pb-[10px]  gap-[10px] ">
+                            Type of consultation: General medicine follow-up consultation
+                        </div>
 
-                    {option === 'toCome' ? (
-                        <div className="px-4 pb-4">
-                            <button className="w-full sm:w-auto flex justify-center rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100  sm:ml-auto tracking-wide">
-                                Book again
-                            </button>
+                        <div className="w-[455px] h-[80px] gap-[40px]  ">
+                            {option === 'toCome' ? (
+                                <div className="pt-[10px] pb-[10px] pr-[48px] flex justify-end">
+                                    <button className="font-[500] w-[119px] h-[48px] tracking-wide border-[2px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD]">
+                                        Book again
+                                    </button>
+                                </div>
+                            ) : (
+                                // <div className="flex flex-col sm:flex-row justify-end gap-2 px-4 pb-4">
+                                //     <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
+                                //         Change the date
+                                //     </button>
+                                //     <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
+                                //         Cancel
+                                //     </button>
+                                // </div>
+
+
+
+                                <div className="flex pt-[10px] pb-[10px] pr-[48px] gap-[8px]">
+                                    <div>
+                                    <button className="font-[500] w-[152px] h-[48px] tracking-wide border-[2px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD] ">
+                                        Change the date
+                                    </button>
+                                    </div>
+                                    <div>
+                                    <button className="font-[500] w-[92px] h-[48px] tracking-wide border-[1px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD]">
+                                        Cancel
+                                    </button>
+                                    </div>
+                                </div>
+                            )}
                         </div>
-                    ) : (
-                        <div className="flex flex-col sm:flex-row justify-end gap-2 px-4 pb-4">
-                            <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
-                                Change the date
-                            </button>
-                            <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
-                                Cancel
-                            </button>
-                        </div>
-                    )}
+                    </div>
                 </div>
             </>
 
