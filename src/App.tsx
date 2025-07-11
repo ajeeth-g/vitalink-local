@@ -1,22 +1,22 @@
-import { Route, Routes } from "react-router-dom";
-import DashboardLayout from "./components/layout/DashboardLayout";
-import { VerifyOTP } from "./pages";
-import ForgotPassword from "./pages/ForgotPassword";
-import Login from "./pages/Login";
-import NotFound from "./pages/NotFound";
-import Register from "./pages/Register";
-import Registered from "./pages/Registered";
-import UserType from "./pages/UserType";
-import Account from "./pages/dashboard/Account";
-import Appointment from "./pages/dashboard/Appointment";
-import Document from "./pages/dashboard/Document";
-import Help from "./pages/dashboard/Help";
-import Home from "./pages/dashboard/Home";
-import Messages from "./pages/dashboard/Message";
-import Setting from "./pages/dashboard/Setting";
-import MedicalFileSettingsPage from "./pages/MedicalFileSettingsPage";
-import MedicalFileCreatePage2 from "./pages/MedicalFileCreatePage2";
-import MedicalFileCreatePage1 from "./pages/MedicalFileCreatePage1";
+import { Route, Routes } from 'react-router-dom';
+import DashboardLayout from './components/layout/DashboardLayout';
+import { VerifyOTP } from './pages';
+import ForgotPassword from './pages/ForgotPassword';
+import Login from './pages/Login';
+import MedicalFileCreatePage1 from './pages/MedicalFileCreatePage1';
+import MedicalFileCreatePage2 from './pages/MedicalFileCreatePage2';
+import MedicalFileSettingsPage from './pages/MedicalFileSettingsPage';
+import NotFound from './pages/NotFound';
+import Register from './pages/Register';
+import Registered from './pages/Registered';
+import UserType from './pages/UserType';
+import Account from './pages/dashboard/Account';
+import Appointment from './pages/dashboard/Appointment';
+import Document from './pages/dashboard/Document';
+import Help from './pages/dashboard/Help';
+import Home from './pages/dashboard/Home';
+import Messages from './pages/dashboard/Message';
+import Setting from './pages/dashboard/Setting';
 
 export default function App() {
   return (
