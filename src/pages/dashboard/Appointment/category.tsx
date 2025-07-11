@@ -101,12 +101,12 @@ export default function Category() {
 
             <div className="flex flex-col lg:flex-row  rounded-xl p-5 mt-5 lg:grid grid-cols-2 gap-4" >
                 <div>
-                    <div className='text-[#14235C] text-[15px] sm:text-[15px] mt-5 mb-5 tracking-wide'>
+                    <div className='text-[#14235C] text-[16px] sm:text-[16px] w-[453px] h-[44px] tracking-wide font-[400]'>
                         Select the category
                     </div>
                     {genderOptions.map((option) => (
                         <>
-                            <button className=" flex w-full sm:full rounded-xl border border-gray-300 text-gray-400 py-3 px-4 bg-white justify-center items-center shadow-lg mb-2 text-[15px] sm:text-[15px]" >
+                            <button className=" flex w-full sm:full rounded-xl border border-gray-300 text-gray-400 py-3 px-4 bg-white justify-center items-center shadow-lg mb-2 text-[15px] sm:text-[15px] w-[454px] h-[55px]" >
                                 <div className="text-[#14235C] tracking-wide">{option.label}</div>
                             </button>
                         </>

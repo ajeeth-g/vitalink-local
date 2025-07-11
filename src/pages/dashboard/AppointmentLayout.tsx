@@ -15,7 +15,7 @@ export default function AppointmentLayout() {
   ];
 
   return (
-    <div className="p-4">
+    <div className="pr-[8px] pl-[8px]">
       <Breadcrumb items={breadcrumbItems} />
       <Routes>
         <Route index element={<Navigate to="appointmentlist" />} />
