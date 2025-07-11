@@ -2,7 +2,8 @@ import { Routes, Route } from 'react-router-dom';
 import {
   Login, UserType, Register, ForgotPassword, VerifyOTP,
   Registered, NotFound, Home, Appointment, Document,
-  Messages, Account, Setting, Help
+  Messages, Account, Setting, Help,
+  UpdatePassword
 } from '@/pages';
 import { DashboardLayout } from '@/components/layout';
 
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/verify-otp" element={<VerifyOTP />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/update-password" element={<UpdatePassword />} />
         <Route path="/registered" element={<Registered />} />
         <Route path="*" element={<NotFound />} />
 

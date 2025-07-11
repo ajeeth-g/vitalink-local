@@ -64,6 +64,7 @@ export default function Login() {
                     <div className='flex flex-col items-center w-4/5 md:w-2/3'>
                         <form className='w-full' onSubmit={handleSubmit(onSubmit)}>
                             <Input
+                                autoFocus={true}
                                 label='NIN/Passport Number'
                                 type='text'
                                 placeholder='Your NIN or Passport Number'

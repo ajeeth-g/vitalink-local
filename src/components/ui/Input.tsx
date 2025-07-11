@@ -10,9 +10,10 @@ export interface InputProps {
     type?: string;
     suffixIcon?: React.ReactNode;
     onSuffixClick?: () => void;
+    autoFocus?: boolean;
 }
 
-export default function Input({ className, placeholder, value, onChange, label, id, type, suffixIcon, onSuffixClick, ...rest }: InputProps) {
+export default function Input({ className, placeholder, value, onChange, label, id, type, suffixIcon, onSuffixClick, autoFocus = false, ...rest }: InputProps) {
     const [inputValue, setInputValue] = useState(value);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,6 +34,7 @@ export default function Input({ className, placeholder, value, onChange, label, 
                     onChange={handleChange}
                     id={id}
                     type={type}
+                    autoFocus={autoFocus}
                     {...rest}
                 />
                 {suffixIcon && (
