@@ -8,19 +8,31 @@ interface GenderOption {
 
 const genderOptions: GenderOption[] = [
     {
-        label: 'General medicine follow-up consultation'
+        label: 'General '
 
     },
     {
-        label: 'Infant — General Medicine Follow-up Consultation',
+        label: 'Infant',
 
     },
     {
-        label: 'Infant — First general medicine follow-up consultation',
+        label: 'Infant',
 
     },
     {
-        label: 'Child — General Medicine Follow-up Consultation',
+        label: 'Child',
+
+    },
+    {
+        label: 'Consultation',
+
+    },
+    {
+        label: 'Medicine Follow-up',
+
+    },
+    {
+        label: 'First general',
 
     },
 ];
@@ -113,7 +125,24 @@ export default function Category() {
                     ))}
                 </div>
 
-                <div className="">
+
+                <div>
+                    <div className='text-[#14235C] text-[16px] sm:text-[16px] w-[453px] h-[44px] tracking-wide font-[500]'>
+                        How are you feeling today?
+                    </div>
+                    <div className="flex flex-wrap  bg-white gap-[10px] p-[14px]">
+                        {genderOptions.map((option) => (
+                            <div className="mt-2">
+                                <button type="button" className=" h-[32px] bg-white  border-2 border-[#90B0D8] font-medium rounded-[12px] text-[15px] sm:text-[15px] text-[#14235C] px-5 py-2.5 flex justify-center items-center">
+                                    {option.label}
+                                </button>
+
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* <div className="">
                     <div className="flex flex-col gap-4">
                         <div className=" gap-4 items-center">
                             <div className="flex gap-4 items-center">
@@ -149,7 +178,7 @@ export default function Category() {
 
 
                     </div>
-                </div>
+                </div> */}
             </div>
             <div className="flex justify-end bottom-0 ">
                 <button className=" flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center shadow-lg " onClick={handleMakeAppointment}>
