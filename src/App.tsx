@@ -1,29 +1,34 @@
-import { useState } from 'react';
-import LoginPage from './components/Auth/LoginPage/LoginPage';
-import RegisterPage from './components/Auth/RegisterPage/RegisterPage';
-import ForgotPasswordPage from './components/Auth/ForgotPasswordPage/ForgotPasswordPage';
-import ResetPasswordPage from './components/Auth/ResetPasswordPage/ResetPasswordPage';
+import { Routes, Route } from 'react-router-dom';
+import {
+  Login, UserType, Register, ForgotPassword, VerifyOTP,
+  Registered, NotFound, Home, Appointment, Document,
+  Messages, Account, Setting, Help
+} from '@/pages';
+import { DashboardLayout } from '@/components/layout';
 
 export default function App() {
-  const [page, setPage] = useState<'login' | 'register' | 'forgot' | 'reset'>('login');
-
   return (
     <div style={{width:'100vw' ,height:'100vh'}}>
-      {page === 'login' && (
-        <LoginPage
-          onRegister={() => setPage('register')}
-          onForgotPassword={() => setPage('reset')}
-        />
-      )}
-      {page === 'register' && (
-        <RegisterPage />
-      )}
-      {page === 'forgot' && (
-        <ForgotPasswordPage onBack={() => setPage('login')} />
-      )}
-      {page === 'reset' && (
-        <ResetPasswordPage onBack={() => setPage('login')} />
-      )}
+      <Routes>
+        <Route path="/" element={<UserType />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/verify-otp" element={<VerifyOTP />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/registered" element={<Registered />} />
+        <Route path="*" element={<NotFound />} />
+
+        {/* Dashboard */}
+        <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<Home />} />
+          <Route path='/dashboard/appointments' element={<Appointment />} />
+          <Route path='/dashboard/documents' element={<Document />} />
+          <Route path='/dashboard/messages' element={<Messages />} />
+          <Route path='/dashboard/account' element={<Account />} />
+          <Route path='/dashboard/help' element={<Help />} />
+          <Route path='/dashboard/settings' element={<Setting />} />
+        </Route>
+      </Routes>
     </div>
   );
 }

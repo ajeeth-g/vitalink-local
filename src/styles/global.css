@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Hide number input arrows for Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@layer base {
+    html {
+        font-family: 'Roboto', sans-serif;
+    }
+    
+    h1 {
+        @apply text-8xl font-bold text-black;
+    }
+
+    h2 {
+        @apply text-6xl font-bold text-black;
+    }
+
+    h3 {
+        @apply text-4xl font-bold text-black;
+    }
+
+    h4 {
+        @apply text-2xl font-bold text-black;
+    }
+
+    h5 {
+        @apply text-xl font-normal text-black;
+    }
+
+    h6 {
+        @apply text-lg font-normal text-black;
+    }
+
+    p {
+        @apply text-base font-normal text-black;
+    }
+
+    a {
+        @apply text-base font-normal text-black;
+    }
+}
