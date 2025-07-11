@@ -19,7 +19,7 @@ export default function VerifyOTP() {
 
     const [isRegisterBtnLoading, setIsRegisterBtnLoading] = useState(false);
 
-    const onSubmit = (data: VerifyOTPFormData) => {
+    const onSubmit = () => {
         setIsRegisterBtnLoading(true);
 
         setTimeout(() => {
