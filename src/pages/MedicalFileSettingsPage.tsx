@@ -1,13 +1,43 @@
 // Importing components from the reference code
 import { useState } from "react";
-import Breadcrumb from "../../components/ui/Breacrumb";
-import Card from "../../components/ui/Card";
-import CountryDropdown from "../../components/widgets/CountryDropdown";
-import { ProfileAvatar } from "../../components/widgets/ProfileAvatar";
-import ToggleSwitch from "../../components/widgets/ToggleSwitch";
 import avatar from "/public/generic-avatar.png";
+import CountryDropdown from "@/components/widgets/CountryDropdown";
+import ToggleSwitch from "@/components/widgets/ToggleSwitch";
+import Breadcrumb from "@/components/ui/Breacrumb";
+import { ProfileAvatar } from "@/components/widgets/ProfileAvatar";
+import { Card } from "@/components/ui";
+import France from "/public/France.svg";
+import England from "/public/England.svg";
+import IvoryCoast from "/public/ivory-coast.svg";
+import Mali from "/public/Mali.svg";
+import Senegal from "/public/Senegal.svg";
 
-// Disconnect Confirmation Modal Component
+const countries = [
+  {
+    name: "Senegal",
+    icon: <img src={Senegal} alt="Senegal" className="w-5 h-5" />,
+  },
+  {
+    name: "Gambia",
+    icon: <img src={IvoryCoast} alt="ivory-coast" className="w-5 h-5" />,
+  },
+  {
+    name: "Mali",
+    icon: <img src={Mali} alt="Mali" className="w-5 h-5" />,
+  },
+];
+
+const languages = [
+  {
+    name: "France",
+    icon: <img src={France} alt="France" className="w-5 h-5" />,
+  },
+  {
+    name: "England",
+    icon: <img src={England} alt="England" className="w-5 h-5" />,
+  },
+];
+
 const DisconnectModal = ({
   isOpen,
   onClose,
@@ -100,7 +130,7 @@ const SettingsDrawer = ({
                   <img src="/Pays.svg" alt="pays icon" className="w-6 h-6" />
                   Pays
                 </h3>
-                <CountryDropdown />
+                <CountryDropdown items={countries} />
               </div>
               <p className="text-sm text-[#93AFA8]">
                 Country where you need care
@@ -118,7 +148,7 @@ const SettingsDrawer = ({
                   />
                   Language
                 </h3>
-                <CountryDropdown />
+                <CountryDropdown items={languages} />
               </div>
               <p className="text-sm text-[#93AFA8]">Account language</p>
             </div>

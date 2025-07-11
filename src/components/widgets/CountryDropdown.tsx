@@ -1,28 +1,26 @@
 import { useState } from "react";
 
-const countries = [
-  { name: "Senegal", flag: "🇸🇳" },
-  { name: "Ivory Coast", flag: "🇨🇮" },
-  { name: "Mali", flag: "🇲🇱" },
-  { name: "Guinea-Bissau", flag: "🇬🇼" },
-  { name: "Liberia", flag: "🇱🇷" },
-  { name: "Sierra Leone", flag: "🇸🇱" },
-  { name: "Gambia", flag: "🇬🇲" },
-];
+type Item = {
+  name: string;
+  icon: React.ReactNode; // Since it can be an <img> or any JSX
+};
 
-export default function CountryDropdown() {
+interface DropdownProps {
+  items: Item[];
+}
+
+export default function CountryDropdown({ items }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState(countries[0]);
+  const [selected, setSelected] = useState<Item>(items[0]);
 
   return (
     <div className="relative inline-block text-left">
-      {/* Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between w-48 px-4 py-2  border-2 border-[#A9C7DD] rounded-xl shadow hover:cursor-pointer"
+        className="flex items-center justify-between w-48 px-4 py-2 border-2 border-[#A9C7DD] rounded-xl shadow hover:cursor-pointer"
       >
         <span className="flex items-center gap-2">
-          <span className="text-lg">{selected.flag}</span>
+          <span className="text-lg">{selected.icon}</span>
           {selected.name}
         </span>
         <svg className="w-6 h-6 ml-2" viewBox="0 0 20 20" fill="currentColor">
@@ -34,20 +32,19 @@ export default function CountryDropdown() {
         </svg>
       </button>
 
-      {/* Dropdown */}
       {isOpen && (
         <div className="absolute right-0 mt-2 w-52 border-2 border-[#A9C7DD] bg-white rounded-xl shadow-lg z-50 py-2">
-          {countries.map((country) => (
+          {items.map((item) => (
             <div
-              key={country.name}
+              key={item.name}
               onClick={() => {
-                setSelected(country);
+                setSelected(item);
                 setIsOpen(false);
               }}
               className="flex items-center px-4 py-2 hover:bg-gray-100 cursor-pointer gap-2"
             >
-              <span className="text-lg">{country.flag}</span>
-              <span>{country.name}</span>
+              <span className="text-lg">{item.icon}</span>
+              <span>{item.name}</span>
             </div>
           ))}
         </div>
