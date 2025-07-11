@@ -10,9 +10,10 @@ export interface InputProps {
     type?: string;
     suffixIcon?: React.ReactNode;
     onSuffixClick?: () => void;
+    autoFocus?: boolean;
 }
 
-export default function Input({ className, placeholder, value, onChange, label, id, type, suffixIcon, onSuffixClick, ...rest }: InputProps) {
+export default function Input({ className, placeholder, value, onChange, label, id, type, suffixIcon, onSuffixClick, autoFocus = false, ...rest }: InputProps) {
     const [inputValue, setInputValue] = useState(value);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,7 +26,7 @@ export default function Input({ className, placeholder, value, onChange, label, 
             <label htmlFor={id} className='text-sm font-normal'>{label}</label>
             <div className='relative'>
                 <input
-                    className={`border border-gray-300 rounded-md p-2 bg-white w-full shadow-inner ${
+                    className={`border border-gray-300 rounded-md p-2 bg-white w-full shadow-[inset_2px_2px_0_#eee] placeholder:text-sm focus:outline-[#8da9a2] ${
                         suffixIcon ? 'pr-10' : ''
                     } ${className}`}
                     placeholder={placeholder}
@@ -33,6 +34,7 @@ export default function Input({ className, placeholder, value, onChange, label, 
                     onChange={handleChange}
                     id={id}
                     type={type}
+                    autoFocus={autoFocus}
                     {...rest}
                 />
                 {suffixIcon && (

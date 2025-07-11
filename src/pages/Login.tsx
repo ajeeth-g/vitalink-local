@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon, Logo, TermsAndConditions } from '@/components/widgets';
-import { Button, Input } from '@/components/ui';
+import { Button, Input, Tooltip } from '@/components/ui';
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 
@@ -64,15 +64,17 @@ export default function Login() {
                     <div className='flex flex-col items-center w-4/5 md:w-2/3'>
                         <form className='w-full' onSubmit={handleSubmit(onSubmit)}>
                             <Input
-                                label='Your NIN or Passport Number'
+                                autoFocus={true}
+                                label='NIN/Passport Number'
                                 type='text'
-                                placeholder=''
+                                placeholder='Your NIN or Passport Number'
                                 {...register('nin', { required: 'NIN or Passport is required', validate: validateNINOrPassport })}
                             />
                             {errors.nin && <span className='text-xs text-red-500'>{errors.nin.message}</span>}
 
                             <Input
-                                label='Your password'
+                                label='Password'
+                                placeholder='Your password'
                                 type={passwordFieldType}
                                 suffixIcon={<Icon width={15} src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
                                 onSuffixClick={() => {
@@ -87,7 +89,10 @@ export default function Login() {
                             <div className='flex justify-start w-full'>
                                 <Link className='text-xs text-gray-400 mt-2' to={'/forgot-password'}>
                                     <div className='flex gap-1 items-center'>
-                                        Forgot password? <Icon width={12} src='/info.svg' alt='info' />
+                                        Forgot password?
+                                        <Tooltip text='Click here to reset your password using your registered email or phone number.'>
+                                            <Icon width={12} src='/info.svg' alt='info' />
+                                        </Tooltip>
                                     </div>
                                 </Link>
                             </div>

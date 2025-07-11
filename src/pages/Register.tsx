@@ -22,7 +22,7 @@ export default function Register() {
 
         setTimeout(() => {
             setIsRegisterBtnLoading(false);
-            navigate('/verify-otp');
+            navigate('/verify-otp', { state: { redirectTo: '/dashboard'}});
         }, 2000);
     }
 
@@ -94,24 +94,25 @@ export default function Register() {
                     <div className='flex flex-col items-center w-4/5 md:w-2/3'>
                         <form className='w-full' onSubmit={handleSubmit(onSubmit)}>
                             <Input
-                                label='Your NIN or Passport Number'
+                                autoFocus={true}
+                                label='NIN/Passport Number'
                                 type='text'
-                                placeholder=''
+                                placeholder='Your NIN or Passport Number'
                                 {...register('nin', { required: 'NIN or Passport is required', validate: validateNINOrPassport })}
                             />
                             {errors.nin && <span className='text-xs text-red-500'>{errors.nin.message}</span>}
 
                             <Input
                                 label='First name & Last name'
-                                placeholder=''
+                                placeholder='Name'
                                 type='text' {...register('fullName', { required: 'Full name is required' })}
                             />
                             {errors.fullName && <span className='text-xs text-red-500'>{errors.fullName.message}</span>}
 
                             <Input
-                                label='Email or Mobile Number'
+                                label='Email/Mobile Number'
                                 type='text'
-                                placeholder=''
+                                placeholder='Your Email or Mobile Number'
                                 {...register('mobileNumber', { required: 'Email or Mobile number is required', validate: validateEmailOrPhone })}
                             />
                             {errors.mobileNumber && <span className='text-xs text-red-500'>{errors.mobileNumber.message}</span>}

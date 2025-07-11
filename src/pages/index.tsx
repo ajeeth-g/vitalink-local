@@ -4,6 +4,7 @@ export { default as Register } from './Register';
 export { default as VerifyOTP } from './VerifyOTP';
 export { default as Registered } from './Registered';
 export { default as ForgotPassword } from './ForgotPassword';
+export { default as UpdatePassword } from './UpdatePassword';
 export { default as NotFound } from './NotFound';
 
 export { default as Home } from './dashboard/Home';
