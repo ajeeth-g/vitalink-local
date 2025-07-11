@@ -9,23 +9,23 @@ interface GenderOption {
 
 const genderOptions: GenderOption[] = [
     {
-        label: 'Female',
-        value: 'female',
+        label: 'Ismael Diallo',
+        value: 'You',
         icon: '/profile.svg',
     },
     {
-        label: 'Male',
-        value: 'male',
+        label: 'Amadou Diallo',
+        value: 'Your child 1',
         icon: '/profile.svg',
     },
     {
-        label: 'Male',
-        value: 'male',
+        label: 'Amadou Diallo',
+        value: 'Your child 2',
         icon: '/profile.svg',
     },
     {
-        label: 'Male',
-        value: 'male',
+        label: 'Amadou Diallo',
+        value: 'Your child 3',
         icon: '/profile.svg',
     },
 ];
@@ -57,27 +57,33 @@ export default function MakingAppointment() {
                 </div>
             </div>
 
-            <div className="text-[15px] sm:text-[15px] text-[#14235C] mb-2 tracking-wide">
+            <div className="text-[20px] sm:text-[20px] text-[#14235C] mb-2 tracking-wide font-[400]">
                 Who are you making this appointment for?
             </div>
 
-            <div className="w-full grid grid-flow-col grid-rows-2 gap-2 sm:grid grid-flow-col grid-rows-2 gap-2">
+            <div className="w-full grid grid-flow-col grid-rows-2 gap-2 sm:grid grid-flow-col grid-rows-2 gap-2 ">
+                
                 {genderOptions.map((option) => (
                     <label
                         key={option.value}
-                        className={`w-full mt-3 rounded-lg py-2 px-4 flex justify-between items-center cursor-pointer border-2 border-gray-200 
+                        className={`lg:w-full w-[454px] h-[86px] mt-3 rounded-[8px] py-2 px-4 flex justify-between items-center cursor-pointer border-2 border-gray-200 
               ${selectedGender === option.value
-                                ? 'bg-[#bfd4e9] text-white'
-                                : 'bg-white text-blue-900'
+                                ? 'bg-[#bfd4e9] text-[#93AFA8]'
+                                : 'bg-white text-[#93AFA8]'
                             }`}
                     >
-                        <div className="flex items-center gap-2 text-[15px] sm:text-[15px]">
+                        <div className="flex gap-[12px]">
+                            <div className="flex  text-[15px] sm:text-[15px] w-[32px] h-[32px] ">
                             <img
                                 src={option.icon}
                                 alt={option.label}
-                                className="w-10 h-10 object-cover rounded-full"
+                                className=""
                             />
-                            <span>{option.label}</span>
+                            </div>
+                            <div className='flex flex-col justify-center'>
+                            <div className='font-[500] text-[16px] text-[#14235C]'>{option.label}</div>
+                            <div className='font-[400] text-[14px] text-[#93AFA8]'>{option.value}</div>
+                            </div>
                         </div>
 
                         <input
@@ -97,11 +103,11 @@ export default function MakingAppointment() {
                     <div>
                         <img src="/profile+.svg" alt="Add" className="w-5 h-5" />
                     </div>
-                    <div className="flex items-center mx-2 text-[15px] sm:text-[15px] tracking-wide">Add a loved one</div>
+                    <div className="flex items-center mx-2 text-[16px] sm:text-[16px] tracking-wide font-[500]">Add a loved one</div>
                 </button>
 
                 <button className="flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center shadow-lg absolute right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
-                    <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Continue</div>
+                    <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
                 </button>
             </div>
         </div>
