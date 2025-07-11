@@ -11,7 +11,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   onEditClick,
 }) => {
   return (
-    <div className="relative w-20 h-20">
+    <div className="relative w-36 h-36">
       <img
         src={imageUrl}
         alt="Profile"

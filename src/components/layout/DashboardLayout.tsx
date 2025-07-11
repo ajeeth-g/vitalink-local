@@ -1,9 +1,8 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Icon, NavigationItem } from '@/components/widgets';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
-import NavigationItem from '../widgets/NavigationItem';
-import { useState } from 'react';
-import Icon from '../widgets/Icon';
 
 export default function DashboardLayout() {
 
@@ -56,6 +55,7 @@ export default function DashboardLayout() {
   const [selectedNavigationItem, setSelectedNavigationItem] = useState(mainNavigationItems[0]);
 
   const handleNavigation = (navigationItem: any) => {
+    console.log(navigationItem);
     navigate(navigationItem.path);
     setSelectedPath(navigationItem.path);
     setSelectedNavigationItem(navigationItem);
@@ -77,7 +77,7 @@ export default function DashboardLayout() {
           <div className='flex flex-col gap-4'>
             {/* LOGO */}
             <div className='flex justify-between items-center p-2'>
-              <div onClick={() => handleNavigation('/dashboard')} className='flex items-center justify-start cursor-pointer'>
+              <div onClick={() => handleNavigation(mainNavigationItems[0])} className='flex items-center justify-start cursor-pointer'>
                   <img src="/minLogo.svg" alt="Vitalink Min Logo" />
                   {!isSidebarCollapsed && <span>Hello, Ismael Diallo!</span>}
               </div>
