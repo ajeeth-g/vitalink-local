@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import {
-  Login, UserType, Register, ForgotPassword,
+  Login, UserType, Register, ForgotPassword, VerifyOTP,
   Registered, NotFound, Home, Appointment, Document,
   Messages, Account, Setting, Help
 } from '@/pages';
@@ -13,6 +13,7 @@ export default function App() {
         <Route path="/" element={<UserType />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/verify-otp" element={<VerifyOTP />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/registered" element={<Registered />} />
         <Route path="*" element={<NotFound />} />

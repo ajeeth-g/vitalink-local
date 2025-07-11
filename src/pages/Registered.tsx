@@ -1,7 +1,21 @@
 import { Button } from '@/components/ui';
 import { Logo, TermsAndConditions } from '@/components/widgets';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Registered() {
+
+    const navigate = useNavigate();
+    const [isCreateMedicalFileLaterBtnLoading, setIsCreateMedicalFileLaterBtnLoading] = useState(false);
+
+    const handleCreateMedicalLater = () => {
+        setIsCreateMedicalFileLaterBtnLoading(true);
+
+        setTimeout(() => {
+            setIsCreateMedicalFileLaterBtnLoading(false);
+            navigate('/dashboard');
+        }, 2000);
+    }
 
     return (
         <div className='grid grid-cols-1 md:grid-cols-2 h-screen'>
@@ -23,7 +37,7 @@ export default function Registered() {
                                 <img width={18} height={18} src="/Person.svg" alt="Patient" />
                                 <span>Create my medical file now</span>
                             </Button>
-                            <Button onClick={() => {}} variant='secondary' className='w-full'>
+                            <Button onClick={handleCreateMedicalLater} variant='secondary' className='w-full' isLoading={isCreateMedicalFileLaterBtnLoading}>
                                 <img width={18} height={18} src="/Medical.svg" alt="Specialist" />
                                 <span>Create my medical file later</span>
                             </Button>
