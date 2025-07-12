@@ -2,7 +2,6 @@ import { Card } from "@/components/ui";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import {
   ConfirmModal,
-  CountryDropdown,
   FileDownloadItem,
   InfoCardItem,
   MedicalInfoItem,
@@ -10,6 +9,7 @@ import {
   SettingsDrawer,
   ToggleSwitch,
   VaccinationTags,
+  CustomDropdown,
 } from "@/components/widgets";
 import { useState } from "react";
 import England from "/public/England.svg";
@@ -78,13 +78,13 @@ export default function MedicalFileSettingsPage() {
       title: "Pays",
       icon: <img src="/Pays.svg" alt="pays icon" className="w-6 h-6" />,
       description: "Country where you need care",
-      action: <CountryDropdown items={countries} />,
+      action: <CustomDropdown items={countries} />,
     },
     {
       title: "Language",
       icon: <img src="/Language.svg" alt="Language icon" className="w-6 h-6" />,
       description: "Account language",
-      action: <CountryDropdown items={languages} />,
+      action: <CustomDropdown items={languages} />,
     },
     {
       title: "Pass motto",

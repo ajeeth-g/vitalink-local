@@ -1,4 +1,3 @@
-
 interface MedicalInfoItemProps {
   icon: string;
   label: string;

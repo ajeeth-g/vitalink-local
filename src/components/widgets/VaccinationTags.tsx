@@ -1,4 +1,3 @@
-
 interface VaccinationTagsProps {
   vaccines: string[];
 }

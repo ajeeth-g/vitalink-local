@@ -2,61 +2,79 @@ import React from "react";
 import { Chip } from "./Chip";
 import { TextInput } from "./TextInput";
 
-interface Props {
-  label: string;
+interface ChipGroupProps {
+  label?: string;
   items: string[];
   selected: string | string[];
-  onToggle: (value: string) => void;
+  onSelect: (value: string) => void;
+
   otherName?: string;
   otherValue?: string;
   onOtherChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
-  isMulti?: boolean;
+  className?: string;
+  chipClassName?: string;
+  direction?: "row" | "column";
+  allowOther?: boolean;
 }
 
-export const ChipGroup: React.FC<Props> = ({
+export const ChipGroup: React.FC<ChipGroupProps> = ({
   label,
   items,
   selected,
-  onToggle,
+  onSelect,
+
   otherName,
   otherValue,
   onOtherChange,
   placeholder = "Others",
-  isMulti = false,
+  className = "",
+  chipClassName = "",
+  direction = "row",
+  allowOther = false,
 }) => {
-  const isSelected = (item: string) =>
-    isMulti ? (selected as string[]).includes(item) : selected === item;
+  const isSelected = (item: string) => {
+    if (Array.isArray(selected)) {
+      return selected.includes(item);
+    }
+    return selected === item;
+  };
 
   return (
-    <div className="mb-4">
-      <label className="block text-slate-700 text-lg font-normal mb-4">
-        {label}
-      </label>
-      <div className="flex flex-wrap gap-4 mb-2">
+    <div className={`mb-4 ${className}`}>
+      {label && (
+        <label className="block text-slate-700 text-lg font-normal mb-4">
+          {label}
+        </label>
+      )}
+      
+      <div
+        className={`flex flex-wrap gap-3 mb-2 ${
+          direction === "column" ? "flex-col" : ""
+        }`}
+      >
         {items.map((item) => (
           <Chip
             key={item}
-            group={item}
+            value={item}
             selected={isSelected(item)}
-            onSelect={() => onToggle(item)}
-          />
+            onClick={onSelect}
+            className={chipClassName}
+          >
+            {item}
+          </Chip>
         ))}
       </div>
 
-      {otherName && onOtherChange && (
-        <>
-          <label className="block text-slate-700 text-lg font-normal mb-2">
-            {placeholder}
-          </label>
-          <TextInput
-            type="text"
-            name={otherName}
-            value={otherValue}
-            onChange={onOtherChange}
-            placeholder={placeholder}
-          />
-        </>
+      {allowOther && otherName && onOtherChange && (
+        <TextInput
+          type="text"
+          name={otherName}
+          value={otherValue || ""}
+          onChange={onOtherChange}
+          placeholder={placeholder}
+          className="mt-2"
+        />
       )}
     </div>
   );
