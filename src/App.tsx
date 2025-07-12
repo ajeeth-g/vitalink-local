@@ -37,20 +37,12 @@ export default function App() {
         {/* Dashboard */}
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Home />} />
-          <Route path="appointments" element={<Appointment />} />
+          <Route path="appointments" element={<MedicalFileCreatePage1 />} />
           <Route path="documents" element={<Document />} />
           <Route path="messages" element={<Messages />} />
-          <Route path="account" element={<Account />} />
+          <Route path="account" element={<MedicalFileSettingsPage />} />
           <Route path="help" element={<Help />} />
           <Route path="settings" element={<Setting />} />
-          <Route
-            path="medical-file-settings"
-            element={<MedicalFileSettingsPage />}
-          />
-          <Route
-            path="medical-file-create-1"
-            element={<MedicalFileCreatePage1 />}
-          />
           <Route
             path="medical-file-create-2"
             element={<MedicalFileCreatePage2 />}
