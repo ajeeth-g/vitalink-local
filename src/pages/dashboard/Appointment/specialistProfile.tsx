@@ -56,7 +56,7 @@ export default function SpecialityProfile() {
                             Dr. Ftoumata Binta Balade
                         </div>
                         <div className="text-gray-400 text-sm mb-2 tracking-wide">General Practitioner</div>
-                        <button className="w-full sm:w-64 mt-3 rounded-lg text-white bg-blue-300 py-2 px-4" onClick={handleMakeAppointment}>
+                        <button className="w-full sm:w-64 mt-3 rounded-[20px] text-white bg-blue-300 py-2 px-4" onClick={handleMakeAppointment}>
                             + Make an appointment
                         </button>
                     </div>

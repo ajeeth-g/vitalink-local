@@ -23,18 +23,9 @@ const genderOptions: GenderOption[] = [
         label: 'Child',
 
     },
-    {
-        label: 'Consultation',
 
-    },
-    {
-        label: 'Medicine Follow-up',
 
-    },
-    {
-        label: 'First general',
 
-    },
 ];
 
 interface GenderOption {
@@ -56,14 +47,22 @@ const genderOption: GenderOption[] = [
         label: 'Child',
     },
     {
-        label: 'Consultation',
+        label: 'Child',
     },
     {
-        label: 'Medicine Follow-up',
+        label: 'Child',
     },
     {
-        label: 'First general',
+        label: 'Child',
     },
+    {
+        label: 'Child',
+    }, {
+        label: 'Child',
+    }, {
+        label: 'Child',
+    },
+
 ];
 
 export default function Category() {
@@ -76,7 +75,7 @@ export default function Category() {
     };
 
     return (
-        <div className="relative">
+        <div className="">
             <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-10 p-4">
                 <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 items-center">
                     <div className="rounded-full">
@@ -95,93 +94,66 @@ export default function Category() {
                     </div>
                 </div>
             </div>
+            <div className='w-[445px] h-[112px]'>
+                <div className="text-[15px] sm:text-[15px] text-[#14235C] mb-2 tracking-wide">
+                    Have you ever been to Soviet?
+                </div>
+                <div className='flex gap-[16px] w-[164px] h-[48px]'>
+                    <button className="flex w-[72px] h-[48px] rounded-[100px] border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center" >
+                        <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Yes</div>
+                    </button>
+                    <button className="flex w-[72px] h-[48px] rounded-[100px] border border-gray-300 text-gray-400 py-3  bg-[#bfd4e9] justify-center items-center" >
+                        <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">No</div>
+                    </button>
+                </div>
 
-            <div className="text-[15px] sm:text-[15px] text-[#14235C] mb-2 tracking-wide">
-                Have you ever been to Soviet?
             </div>
-            <div className='flex'>
-                <button className="flex w-full sm:w-24 rounded-3xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center shadow-lg" >
-                    <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Yes</div>
-                </button>
-                <button className="mx-2 flex w-full sm:w-24 rounded-3xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center shadow-lg" >
-                    <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">No</div>
-                </button>
-            </div>
 
-
-
-
-            <div className="flex flex-col lg:flex-row  rounded-xl p-5 mt-5 lg:grid grid-cols-2 gap-4" >
-                <div>
+            <div className="flex flex-col lg:flex-row   lg:grid grid-cols-2 " >
+                <div className='h-[330px] gap-[16px] pt-[10px] pr-[16px] pb-[10px] pl-[16px]'>
                     <div className='text-[#14235C] text-[16px] sm:text-[16px] w-[453px] h-[44px] tracking-wide font-[400]'>
                         Select the category
                     </div>
                     {genderOptions.map((option) => (
                         <>
-                            <button className=" flex w-full sm:full rounded-xl border border-gray-300 text-gray-400 py-3 px-4 bg-white justify-center items-center shadow-lg mb-2 text-[15px] sm:text-[15px] w-[454px] h-[55px]" >
+                            <button className=" flex w-full sm:full rounded-[12px] border border-[#BFD4E9] text-gray-400 py-3 px-4 bg-white justify-center items-center mb-2 text-[15px] sm:text-[15px] w-[454px] h-[55px]" >
                                 <div className="text-[#14235C] tracking-wide">{option.label}</div>
                             </button>
                         </>
                     ))}
                 </div>
 
-
-                <div>
+                <div className=''>
                     <div className='text-[#14235C] text-[16px] sm:text-[16px] w-[453px] h-[44px] tracking-wide font-[500]'>
                         How are you feeling today?
                     </div>
-                    <div className="flex flex-wrap  bg-white gap-[10px] p-[14px]">
-                        {genderOptions.map((option) => (
+                    <div className="flex flex-wrap bg-white gap-[10px] p-[14px] rounded-[12px]  p-[14px] gap-[10px]">
+                        {genderOption.map((option) => (
                             <div className="mt-2">
-                                <button type="button" className=" h-[32px] bg-white  border-2 border-[#90B0D8] font-medium rounded-[12px] text-[15px] sm:text-[15px] text-[#14235C] px-5 py-2.5 flex justify-center items-center">
+                                <button type="button" className=" h-[32px] bg-white  border-2 border-[#BFD4E9] font-medium rounded-[12px] text-[15px] sm:text-[15px] text-[#14235C] px-5 py-2.5 flex justify-center items-center font-[400]">
                                     {option.label}
                                 </button>
 
                             </div>
                         ))}
                     </div>
+
+                    <div className="mt-2">
+                        <div className="flex gap-4  h-[23px]">
+                            <div className="text-[17px] lg:text-[17px] text-[#14235C] tracking-wide font-[500]">Comment</div>
+                        </div>
+                        <div className=" rounded-xl bg-white  mt-2 rounded-[8px]">
+
+                            <div className=' py-2 px-4 text-[15px] sm:text-[15px] text-gray-200 tracking-wide text-[#14235C]'>
+                                Reason for consultation: persistent headache for 3 days, accompanied by dizziness and nausea. Symptoms: moderate to intense headaches, not relieved by paracetamol. Dizziness in standing position. Nausea without vomiting. Pas of fever
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                {/* <div className="">
-                    <div className="flex flex-col gap-4">
-                        <div className=" gap-4 items-center">
-                            <div className="flex gap-4 items-center">
-                                <div className="text-[18px] lg:text-[15px] text-[#14235C] tracking-wide">How are you feeling today?</div>
-                            </div>
-                            <div className="flex flex-wrap gap-4 rounded-xl bg-white p-2 mt-2">
-                                {genderOption.map((option) => (
-                                    <div className=''>
-                                        <button
-                                            className=" sm:w-32  rounded-2xl border-2 border-[#d2d7e8] py-2 px-4 text-[15px] sm:text-[15px] text-center text-[#14235C] tracking-wide"
-                                        >
-                                            {option.label}
-                                        </button>
-                                    </div>
-                                ))}
-                            </div>
-
-                        </div>
-
-                        <div className=" items-center">
-                            <div className="flex gap-4 items-center">
-                                <div className="text-[18px] lg:text-[15px] text-[#14235C] tracking-wide">Comment</div>
-                            </div>
-                            <div className="flex flex-wrap gap-4 rounded-xl bg-white p-2 mt-2">
-
-                                <div className='rounded-2xl py-2 px-4 text-[15px] sm:text-[15px] text-gray-200 tracking-wide'>
-                                    Reason for consultation: persistent headache for 3 days, accompanied by dizziness and nausea. Symptoms: moderate to intense headaches, not relieved by paracetamol. Dizziness in standing position. Nausea without vomiting. Pas of fever
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                    </div>
-                </div> */}
             </div>
             <div className="flex justify-end bottom-0 ">
-                <button className=" flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center shadow-lg " onClick={handleMakeAppointment}>
+                <button className=" flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center" onClick={handleMakeAppointment}>
                     <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Continue</div>
                 </button>
             </div>
