@@ -6,6 +6,7 @@ export { default as Registered } from './Registered';
 export { default as ForgotPassword } from './ForgotPassword';
 export { default as UpdatePassword } from './UpdatePassword';
 export { default as NotFound } from './NotFound';
+export { default as MedicalFileSettingsPage } from './MedicalFileSettingsPage';
 
 export { default as Home } from './dashboard/Home';
 export { default as Appointment } from './dashboard/Appointment';
