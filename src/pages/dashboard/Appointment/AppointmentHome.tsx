@@ -22,15 +22,15 @@ export default function AppointmentHome() {
                             } pr-[24px] pl-[24px] pt-[10px] pb-[10px] text-[14px] rounded-[10px] gap-[8px] border-[2px] border-[#A9C7DD]`}
                         onClick={() => setOption('toCome')}
                     >
-                        <div className="w-[58px] h-[20px] text-[#93AFA8]">To come</div>
+                        <div className={`w-[58px] h-[20px] ${option=='toCome'?'text-white':'text-[#93AFA8]'}`}>To come</div>
                     </button>
 
                     <button
-                        className={`w-[106px] h-[48px] ${option !== 'toCome' ? 'bg-[#A9C7DD] text-white' : ''
+                        className={`w-[106px] h-[48px] ${option != 'toCome' ? 'bg-[#A9C7DD] text-white' : ''
                             } pr-[24px] pl-[24px] pt-[10px] pb-[10px] text-[14px] rounded-[10px] gap-[8px] border-[2px] border-[#A9C7DD]`}
                         onClick={() => setOption('passes')}
                     >
-                        <div className="w-[58px] h-[20px] text-[#93AFA8]">Passes</div>
+                        <div className={`w-[58px] h-[20px] ${option!='toCome'?'text-white':'text-[#93AFA8]'}`}>Passes</div>
                     </button>
                 </div>
 
@@ -107,7 +107,7 @@ export default function AppointmentHome() {
                         </div>
 
                         <div className="lg:w-full w-[455px] h-[80px] gap-[40px]  ">
-                            {option === 'toCome' ? (
+                            {option != "toCome" ? (
                                 <div className="pt-[10px] pb-[10px] md:pr-[48px] lg:pr-[10px] flex justify-end">
                                     <button className="font-[500] w-[119px] h-[48px] tracking-wide border-[2px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD]">
                                         Book again
@@ -199,24 +199,13 @@ export default function AppointmentHome() {
                         </div>
 
                         <div className="lg:w-full w-[455px] h-[80px] gap-[40px]  ">
-                            {option === 'toCome' ? (
+                            {option === 'passes' ? (
                                 <div className="pt-[10px] pb-[10px] md:pr-[48px] lg:pr-[10px] flex justify-end">
                                     <button className="font-[500] w-[119px] h-[48px] tracking-wide border-[2px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD]">
                                         Book again
                                     </button>
                                 </div>
                             ) : (
-                                // <div className="flex flex-col sm:flex-row justify-end gap-2 px-4 pb-4">
-                                //     <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
-                                //         Change the date
-                                //     </button>
-                                //     <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
-                                //         Cancel
-                                //     </button>
-                                // </div>
-
-
-
                                 <div className="flex pt-[10px] pb-[10px] pr-[48px] gap-[8px]">
                                     <div>
                                         <button className="font-[500] w-[152px] h-[48px] tracking-wide border-[2px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD] ">

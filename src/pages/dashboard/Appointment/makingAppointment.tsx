@@ -37,7 +37,7 @@ export default function MakingAppointment() {
         navigate("/dashboard/appointment/category");
     };
     return (
-        <div className="overflowY-hidden">
+        <div className="">
             <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-10 p-4">
                 <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 items-center">
                     <div className="rounded-full">
@@ -100,13 +100,13 @@ export default function MakingAppointment() {
 
             <div className="flex justify-between mt-6 gap-4 ">
                 <button className="flex w-full sm:w-50 rounded-2xl border-2 border-gray-400 text-gray-400 py-2 px-4  left-0 bottom-0 ml-2 mb-2">
-                    <div className='items-center'>
+                    <div className='flex items-center justify-center'>
                         <img src="/profile+.svg" alt="Add" className="w-5 h-5 " />
                     </div>
-                    <div className="flex items-center mx-2 text-[16px] sm:text-[16px] tracking-wide font-[500]">Add a loved one</div>
+                    <div className="flex items-center justify-center mx-2 text-[16px] sm:text-[16px] tracking-wide font-[500]">Add a loved one</div>
                 </button>
 
-                <button className="flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
+                <button className="flex w-[174px] h-[56px] rounded-[16px] text-gray-400 py-3 px-4 bg-[#90B0D8] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
                     <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
                 </button>
             </div>
