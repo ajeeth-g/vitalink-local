@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Logo, OTPInputGroup, TermsAndConditions } from '@/components/widgets';
 import { Button } from '@/components/ui';
 import { useForm } from 'react-hook-form';
@@ -11,6 +11,9 @@ type VerifyOTPFormData = {
 export default function VerifyOTP() {
 
     const navigate = useNavigate();
+    const location = useLocation();
+    const redirectTo = location.state?.redirectTo || '/dashboard';
+
     const { register, handleSubmit, formState: { errors }, setValue, watch, trigger } = useForm<VerifyOTPFormData>({
         defaultValues: {
             otp: ''
@@ -24,7 +27,7 @@ export default function VerifyOTP() {
 
         setTimeout(() => {
             setIsRegisterBtnLoading(false);
-            navigate('/dashboard');
+            navigate(redirectTo);
         }, 2000);
     }
 

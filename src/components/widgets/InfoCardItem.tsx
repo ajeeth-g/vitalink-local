@@ -1,4 +1,3 @@
-// components/ui/InfoCardItem.tsx
 import React from "react";
 
 interface InfoCardItemProps {

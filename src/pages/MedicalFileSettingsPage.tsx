@@ -1,21 +1,23 @@
-import { useState } from "react";
-import avatar from "/public/generic-avatar.png";
-import { ProfileAvatar } from "@/components/widgets/ProfileAvatar";
 import { Card } from "@/components/ui";
-import CountryDropdown from "@/components/widgets/CountryDropdown";
-import ToggleSwitch from "@/components/widgets/ToggleSwitch";
-import France from "/public/France.svg";
+import Breadcrumb from "@/components/ui/Breadcrumb";
+import {
+  ConfirmModal,
+  CountryDropdown,
+  FileDownloadItem,
+  InfoCardItem,
+  MedicalInfoItem,
+  ProfileAvatar,
+  SettingsDrawer,
+  ToggleSwitch,
+  VaccinationTags,
+} from "@/components/widgets";
+import { useState } from "react";
 import England from "/public/England.svg";
+import France from "/public/France.svg";
+import avatar from "/public/generic-avatar.png";
 import IvoryCoast from "/public/ivory-coast.svg";
 import Mali from "/public/Mali.svg";
 import Senegal from "/public/Senegal.svg";
-import { SettingsDrawer } from "@/components/widgets/SettingsDrawer";
-import { ConfirmModal } from "@/components/widgets/ConfirmModal";
-import Breadcrumb from "@/components/ui/Breacrumb";
-import { InfoCardItem } from "@/components/widgets/InfoCardItem";
-import { MedicalInfoItem } from "@/components/widgets/MedicalInfoItem";
-import { FileDownloadItem } from "@/components/widgets/FileDownloadItem";
-import { VaccinationTags } from "@/components/widgets/VaccinationTags";
 
 const countries = [
   {

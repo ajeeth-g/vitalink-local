@@ -2,14 +2,14 @@ import { useState } from "react";
 
 type Item = {
   name: string;
-  icon: React.ReactNode; // Since it can be an <img> or any JSX
+  icon: React.ReactNode;
 };
 
 interface DropdownProps {
   items: Item[];
 }
 
-export default function CountryDropdown({ items }: DropdownProps) {
+export const CountryDropdown = ({ items }: DropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState<Item>(items[0]);
 
@@ -51,4 +51,4 @@ export default function CountryDropdown({ items }: DropdownProps) {
       )}
     </div>
   );
-}
+};

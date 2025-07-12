@@ -1,19 +1,23 @@
-import { Route, Routes } from "react-router-dom";
-import DashboardLayout from "./components/layout/DashboardLayout";
-import ForgotPassword from "./pages/ForgotPassword";
-import Login from "./pages/Login";
-import NotFound from "./pages/NotFound";
-import Register from "./pages/Register";
-import Registered from "./pages/Registered";
-import UserType from "./pages/UserType";
-import Account from "./pages/dashboard/Account";
-import Document from "./pages/dashboard/Document";
-import Help from "./pages/dashboard/Help";
-import Home from "./pages/dashboard/Home";
-import Messages from "./pages/dashboard/Message";
-import Setting from "./pages/dashboard/Setting";
-import { Appointment, VerifyOTP } from "./pages";
-import MedicalFileSettingsPage from "./pages/MedicalFileSettingsPage";
+import { Routes, Route } from "react-router-dom";
+import {
+  Login,
+  UserType,
+  Register,
+  ForgotPassword,
+  VerifyOTP,
+  Registered,
+  NotFound,
+  Home,
+  Appointment,
+  Document,
+  Messages,
+  Account,
+  Setting,
+  Help,
+  UpdatePassword,
+  MedicalFileSettingsPage,
+} from "@/pages";
+import { DashboardLayout } from "@/components/layout";
 
 export default function App() {
   return (
@@ -24,6 +28,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/verify-otp" element={<VerifyOTP />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/update-password" element={<UpdatePassword />} />
         <Route path="/registered" element={<Registered />} />
         <Route path="*" element={<NotFound />} />
 

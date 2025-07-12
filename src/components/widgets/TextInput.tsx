@@ -7,7 +7,7 @@ interface TextInputProps {
   placeholder?: string;
   type?: string;
   className?: string;
-  icon?: React.ReactNode; // Optional icon
+  icon?: React.ReactNode;
 }
 
 export const TextInput: React.FC<TextInputProps> = ({

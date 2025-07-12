@@ -1,5 +1,3 @@
-// components/ui/VaccinationTags.tsx
-import React from "react";
 
 interface VaccinationTagsProps {
   vaccines: string[];
