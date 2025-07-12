@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function ToggleSwitch() {
+export const ToggleSwitch = () => {
   const [enabled, setEnabled] = useState(true);
 
   return (
@@ -17,4 +17,4 @@ export default function ToggleSwitch() {
       ></div>
     </div>
   );
-}
+};

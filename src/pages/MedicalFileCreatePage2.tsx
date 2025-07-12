@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Upload, Trash2, Plus, FileText } from "lucide-react";
 import { ChipGroup } from "@/components/widgets/ChipGroup";
 import { TextInput } from "@/components/widgets/TextInput";
-import Breadcrumb from "@/components/ui/Breacrumb";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 
 export default function MedicalFileCreatePage2() {
   const bloodGroups = ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];

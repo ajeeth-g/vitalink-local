@@ -1,4 +1,3 @@
-// components/ui/ChipGroup.tsx
 import React from "react";
 import { Chip } from "./Chip";
 import { TextInput } from "./TextInput";
@@ -8,6 +7,7 @@ interface ChipGroupProps {
   items: string[];
   selected: string | string[];
   onSelect: (value: string) => void;
+
   otherName?: string;
   otherValue?: string;
   onOtherChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -23,6 +23,7 @@ export const ChipGroup: React.FC<ChipGroupProps> = ({
   items,
   selected,
   onSelect,
+
   otherName,
   otherValue,
   onOtherChange,

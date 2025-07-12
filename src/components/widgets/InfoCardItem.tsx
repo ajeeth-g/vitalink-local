@@ -1,6 +1,3 @@
-// components/ui/InfoCardItem.tsx
-import React from "react";
-
 interface InfoCardItemProps {
   icon: string;
   label: string;

@@ -9,7 +9,7 @@ interface DropdownProps {
   items: Item[];
 }
 
-export default function CustomDropdown({ items }: DropdownProps) {
+export const CustomDropdown = ({ items }: DropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState<Item>(items[0]);
 
@@ -58,4 +58,4 @@ export default function CustomDropdown({ items }: DropdownProps) {
       )}
     </div>
   );
-}
+};

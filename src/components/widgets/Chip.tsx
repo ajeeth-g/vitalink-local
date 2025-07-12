@@ -1,6 +1,3 @@
-// components/ui/Chip.tsx
-import React from "react";
-
 interface ChipProps {
   value: string;
   selected: boolean;

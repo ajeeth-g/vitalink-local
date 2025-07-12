@@ -1,6 +1,3 @@
-// components/ui/MedicalInfoItem.tsx
-import React from "react";
-
 interface MedicalInfoItemProps {
   icon: string;
   label: string;

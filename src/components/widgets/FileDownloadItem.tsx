@@ -1,5 +1,3 @@
-// components/ui/FileDownloadItem.tsx
-import React from "react";
 
 interface FileDownloadItemProps {
   fileName: string;

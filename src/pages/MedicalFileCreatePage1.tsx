@@ -1,18 +1,15 @@
-// pages/MedicalFileCreatePage1.tsx
-import React, { useState } from "react";
-import { Mic } from "lucide-react";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 import Button from "@/components/ui/Button";
-import PhoneInputWithDropdown from "@/components/widgets/PhoneInputWithDropdown";
-import avatar from "/public/profile.png";
-import Breadcrumb from "@/components/ui/Breacrumb";
+import { CustomDropdown, ProfileAvatar } from "@/components/widgets";
+import { Mic } from "lucide-react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChipGroup } from "@/components/widgets/ChipGroup";
-import { TextInput } from "@/components/widgets/TextInput";
-import { ProfileAvatar } from "@/components/widgets/ProfileAvatar";
-import CustomDropdown from "@/components/widgets/CustomDropdown";
 import IvoryCoast from "/public/ivory-coast.svg";
 import Mali from "/public/Mali.svg";
+import avatar from "/public/profile.png";
 import Senegal from "/public/Senegal.svg";
+import { ChipGroup } from "@/components/widgets/ChipGroup";
+import { TextInput } from "@/components/widgets/TextInput";
 
 const phoneNumbers = [
   {
