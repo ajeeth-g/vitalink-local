@@ -7,16 +7,17 @@ import Select from "react-select";
 const customStyles = {
     control: (provided: any) => ({
         ...provided,
-        width: '50%',
-        fontSize: '16px',
-        minHeight: '60px',
+        width: '454px',
+        fontSize: '14px',
+        fontWeight: 400,
+        height: '62px',
         borderRadius: '10px',
     }),
 
     menu: (provided: any) => ({
         ...provided,
-        width: '50%',
-        minWidth: '300px',
+        width: '454px',
+        
         display: 'flex',
         flexWrap: 'wrap',
         padding: '10px',
@@ -129,7 +130,7 @@ export default function DateAppointment() {
                     </div>
                 </div>
             </div>
-            <div className="text-[15px] sm:text-[15px] text-[#14235C] mb-2 mt-5 tracking-wide">
+            <div className="text-[16px] sm:text-[15px] text-[#14235C]  tracking-wide h-[44px] w-[454px] font-[400]">
                 Select the date
             </div>
             <Select
@@ -149,11 +150,11 @@ export default function DateAppointment() {
 
                 }}
             />
-            <div className="absolute right-0 bottom-0 mr-2 mb-2">
-                <button className=" flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center shadow-lg " onClick={handleMakeAppointment}>
-                    <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Continue</div>
-                </button>
-            </div>
+            <div className="flex justify-end bottom-0 gap-4 ">
+               <button className="flex w-[174px] h-[56px] rounded-[16px] text-gray-400 py-3 px-4 bg-[#90B0D8] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
+                   <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
+               </button>
+           </div>
         </div>
     )
 }

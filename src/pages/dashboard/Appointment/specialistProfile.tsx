@@ -122,7 +122,7 @@ export default function SpecialityProfile() {
                 <div className="flex flex-col">
                     <div className="flex gap-4 items-center w-[375px] h-[30px] gap-[10px]">
                         <div className="w-[20px] h-[20px]">
-                            <img src="/doctor.svg" className="" alt="icon" />
+                            <img src="/globe.svg" className="" alt="icon" />
                         </div>
                         <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Language of communication</div>
                     </div>
@@ -140,7 +140,7 @@ export default function SpecialityProfile() {
 
                     <div className="flex gap-4 items-center w-[375px] h-[30px] gap-[10px] mt-5">
                         <div className="w-[20px] h-[20px]">
-                            <img src="/doctor.svg" className="" alt="icon" />
+                            <img src="/payment.svg" className="" alt="icon" />
                         </div>
                         <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Payments Method</div>
                     </div>

@@ -62,6 +62,18 @@ const genderOption: GenderOption[] = [
     }, {
         label: 'Child',
     },
+    {
+        label: 'Child',
+    },
+    {
+        label: 'Child',
+    },
+    {
+        label: 'Child',
+    },
+    {
+        label: 'Child',
+    },
 
 ];
 
@@ -69,7 +81,7 @@ export default function Category() {
     const navigate = useNavigate();
 
     const [selectedGender, setSelectedGender] = useState('');
-
+    const [selected, setSelected] = useState('yes')
     const handleMakeAppointment = () => {
         navigate("/dashboard/appointment/dateappointment");
     };
@@ -99,11 +111,11 @@ export default function Category() {
                     Have you ever been to Soviet?
                 </div>
                 <div className='flex gap-[16px] w-[164px] h-[48px]'>
-                    <button className="flex w-[72px] h-[48px] rounded-[100px] border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center" >
-                        <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Yes</div>
+                    <button className={`flex w-[72px] h-[48px] rounded-[100px] border border-gray-300 text-gray-400 py-3 px-4 ${selected == 'yes' ? 'bg-[#bfd4e9]' : ''} justify-center items-center`} onClick={() => setSelected('yes')}>
+                        <div className={`${selected == 'yes' ? 'text-[#14235C]' : 'text-gray-400'} text-[14px] sm:text-[15px] tracking-wide font-[400]`}>Yes</div>
                     </button>
-                    <button className="flex w-[72px] h-[48px] rounded-[100px] border border-gray-300 text-gray-400 py-3  bg-[#bfd4e9] justify-center items-center" >
-                        <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">No</div>
+                    <button className={`flex w-[72px] h-[48px] rounded-[100px] border border-gray-300 py-3 ${selected != 'yes' ? 'bg-[#bfd4e9]' : ''} justify-center items-center`} onClick={() => setSelected('no')}>
+                        <div className={`${selected != 'yes' ? 'text-[#14235C]' : 'text-gray-400'} text-[14px] sm:text-[15px] tracking-wide font-[400]`}>No</div>
                     </button>
                 </div>
 
@@ -123,7 +135,8 @@ export default function Category() {
                     ))}
                 </div>
 
-                <div className=''>
+
+                <div className='h-[330px] gap-[16px] pt-[10px] pr-[16px] pb-[10px] pl-[16px]'>
                     <div className='text-[#14235C] text-[16px] sm:text-[16px] w-[453px] h-[44px] tracking-wide font-[500]'>
                         How are you feeling today?
                     </div>
@@ -137,7 +150,6 @@ export default function Category() {
                             </div>
                         ))}
                     </div>
-
                     <div className="mt-2">
                         <div className="flex gap-4  h-[23px]">
                             <div className="text-[17px] lg:text-[17px] text-[#14235C] tracking-wide font-[500]">Comment</div>
@@ -152,12 +164,37 @@ export default function Category() {
                 </div>
 
             </div>
-            <div className="flex justify-end bottom-0 ">
-                <button className=" flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center" onClick={handleMakeAppointment}>
-                    <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Continue</div>
+
+
+            <div className=" bottom-0 right-4 ">
+                <button
+                    className="w-[174px] h-[56px] rounded-[16px] bg-[#90B0D8] text-[#14235C] text-[20px] sm:text-[20px] tracking-wide shadow-lg flex justify-center items-center"
+                    onClick={handleMakeAppointment}
+                >
+                    Continue
                 </button>
             </div>
+
         </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     );
 }

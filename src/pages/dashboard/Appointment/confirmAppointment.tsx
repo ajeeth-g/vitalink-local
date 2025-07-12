@@ -10,14 +10,7 @@ const genderOptions: GenderOption[] = [
         label: 'General '
 
     },
-    {
-        label: 'Infant',
 
-    },
-    {
-        label: 'Infant',
-
-    },
     {
         label: 'Child',
 
@@ -26,10 +19,7 @@ const genderOptions: GenderOption[] = [
         label: 'Consultation',
 
     },
-    {
-        label: 'First general',
 
-    },
 ];
 
 export default function ConfirmAppointment() {
@@ -53,81 +43,74 @@ export default function ConfirmAppointment() {
                     </div>
                 </div>
             </div>
-            <div className="text-[15px] sm:text-[15px] text-[#14235C] mb-2 mt-5 tracking-wide tracking-wide">
+            <div className="text-[16px] sm:text-[16px] text-[#14235C] h-[44px] mt-[32px]  tracking-wide tracking-wide font-[400]">
                 Confirm the appointment
             </div>
 
-            <div className="flex flex-col lg:flex-row gap-6 border-[3px] border-gray-200 bg-white rounded-xl p-5">
-                <div className="flex-1 mb-4 lg:mb-0">
-                    <div className="flex gap-4 items-center">
-                        <img src="/user.svg" className="w-5 h-5" alt="icon" />
-                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Ismael Diallo</div>
+            <div className="flex flex-col lg:flex-row border-[3px] border-gray-200 bg-white rounded-xl p-5 gap-5">
+                <div className="flex flex-col gap-[16px] w-full">
+                    <div className="flex gap-[10px] items-center ">
+                        <img src="/user.svg" alt="icon" />
+                        <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Binta Balde</div>
                     </div>
 
-                    <div className="flex gap-4 items-center mt-2">
-                        <img src="/doctor.svg" className="w-5 h-5" alt="icon" />
-                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Dr. Fatoumata Binta Balde</div>
+                    <div className="flex gap-[10px] items-center">
+                        <img src="/doctor.svg" alt="icon" />
+                        <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Dr. Fatoumata Binta Balde</div>
                     </div>
-                    <div className="flex gap-4 items-center mt-2">
-                        <img src="/calendar.svg" className="w-5 h-5" alt="icon" />
-                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Tuesday, April 21, 10:15 a.m.</div>
+
+                    <div className="flex gap-[10px] items-center">
+                        <img src="/calendar.svg" alt="icon" />
+                        <div className="text-[14px] lg:text-[14px] text-[#14235C] tracking-wide font-[400]">Tuesday, April 21, 10:15 a.m.</div>
                     </div>
-                    <div className="flex gap-4 items-center mt-2">
-                        <img src="/location.svg" className="w-5 h-5" alt="icon" />
-                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Ignace Deen Hospital, Republic Avenue, Conakry, Guinea</div>
+
+                    <div className="flex gap-[10px] items-center">
+                        <img src="/calendar.svg" alt="icon" />
+                        <div className="text-[14px] lg:text-[14px] text-[#14235C] tracking-wide font-[400]">General medicine follow-up consultation</div>
+                    </div>
+
+                    <div className="flex gap-[10px] items-center">
+                        <img src="/location.svg" alt="icon" />
+                        <div className="text-[14px] lg:text-[14px] text-[#14235C] tracking-wide font-[400]">Ignace Deen Hospital, Republic Avenue, Conakry, Guinea</div>
+                    </div>
+
+                </div>
+                <div className="flex flex-col gap-[16px]">
+                    <div className="flex gap-[10px] items-center ">
+                        <img src="/loading.svg" alt="icon" />
+                        {genderOptions.map((option) => (
+                            <div className="mt-2">
+                                <button type="button" className=" h-[32px] bg-[#BFD4E9] font-medium rounded-[12px] text-[14px] sm:text-[14px] text-[#14235C] px-5 py-2.5 flex justify-center items-center font-[400]">
+                                    {option.label}
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="flex gap-[10px]">
+                        <img src="/message.svg" alt="icon" />
+                        <div className="text-[14px] lg:text-[14px] text-[#14235C] tracking-wide font-[400]">Reason for consultation: persistent headache for 3 days, accompanied by dizziness and nausea. Symptoms: moderate to intense headaches, not relieved by paracetamol. Dizziness in standing position. Nausea without vomiting. Pas of fever</div>
                     </div>
                 </div>
-
-                <div className="flex-1">
-                    <div className="flex gap-4">
-                        <img src="/loading.svg" className="w-5 h-5" alt="icon" />
-                        <div className="flex flex-wrap gap-4">
-                            {genderOptions.map((option) => (
-                                <div>
-                                    <button
-                                        className=" sm:w-32 rounded-2xl border-2 border-[#d2d7e8] py-2 px-4 text-text-[15px] sm:text-[15px] text-center text-[#14235C] tracking-wide"
-                                    >
-                                        {option.label}
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-
-                    </div>
-
-                    <div className="flex gap-4  mt-5">
-                        <img src="/location.svg" className="w-5 h-5" alt="icon" />
-                        <div className="text-[15px] lg:text-[15px] text-[#14235C] tracking-wide">Reason for consultation: persistent headache for 3 days, accompanied by dizziness and nausea. Symptoms: moderate to intense headaches, not relieved by paracetamol. Dizziness in standing position. Nausea without vomiting. Pas of fever</div>
-                    </div>
-                </div>
-
-
             </div>
 
-            <div className="flex mt-6 gap-4 ">
-
-                <button className="flex w-full rounded-2xl text-[#14235C] py-2 px-4 ml-2 mb-2 justify-center items-center bg-[#bfd4e9]">
-                    <div>
-                        <img src="/cancel_appointment.svg" alt="Add" className="w-5 h-5" />
-                    </div>
-                    <div className="flex items-center mx-2 text-[15px] sm:text-[15px] tracking-wide">
-                        Cancel this appointment
-                    </div>
+            <div className="flex mt-6  gap-[36px]">
+                <button className="flex lg:w-full w-[446px] h-[52px] rounded-[20px] justify-center items-center bg-[#90B0D8] text-[#EDF8F9]  font-[400] text-[20px] sm:text-[20px] gap-[8px]">
+                    <img src="/cancel_appointment.svg" alt="Add" />
+                    Cancel this appointment
                 </button>
 
                 <Popup
                     trigger={
-                        <button className="flex w-full  rounded-2xl border-2 border-blue-200 text-[#14235C] py-3 px-4 justify-center items-center shadow-lg  mr-2 mb-2" >
-                            <div>
-                                <img src="/confirm_appointment.svg" alt="Add" className="w-5 h-5" />
-                            </div>
-                            <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Confirm this appointment</div>
+                        <button className=" flex lg:w-full w-[446px] h-[52px] rounded-[20px] justify-center items-center border-[2px] text-[#90B0D8]  font-[400] text-[20px] sm:text-[20px] gap-[8px]">
+                            <img src="/confirm_appointment.svg" alt="Add" />
+                            Cancel this appointment
                         </button>
                     }
                     modal
                     closeOnDocumentClick
                     overlayStyle={{ background: 'rgba(0, 0, 0, 0.4)' }}
-                    contentStyle={{ borderRadius: '10px', width: '40%', height: '40%', padding: 0 }} // <-- Remove any default background or padding
+                    contentStyle={{ borderRadius: '10px', width: '40%', height: '40%', padding: 0 }}
                 >
                     <div className="bg-[#bfd4e9] w-full h-full rounded-[10px] flex flex-col justify-center items-center p-4">
                         <img src="/booked_appointment.svg" alt="Add" className="mb-4" />
@@ -137,12 +120,6 @@ export default function ConfirmAppointment() {
                     </div>
                 </Popup>
             </div>
-
-
-            <div className="flex items-center justify-center">
-
-            </div>
         </>
-
     )
 }
