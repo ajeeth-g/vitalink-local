@@ -107,7 +107,7 @@ export default function DashboardLayout() {
       <div className="flex flex-col flex-1">
         <Navbar label={selectedNavigationItem.label} />
         <main className="flex-1 p-3 overflow-auto bg-white">
-          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-4">
+          <div className="flex flex-col gap-4 w-full h-full bg-[#edf8f9] p-4 overflow-auto">
             <Outlet />
           </div>
         </main>
