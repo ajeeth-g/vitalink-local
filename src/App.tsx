@@ -18,6 +18,7 @@ import {
   MedicalFileSettingsPage,
   MedicalFileCreatePage1,
   MedicalFileCreatePage2,
+  MedicalFile
 } from "@/pages";
 import { DashboardLayout } from "@/components/layout";
 
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/update-password" element={<UpdatePassword />} />
         <Route path="/registered" element={<Registered />} />
+        <Route path="/medical-file" element={<MedicalFile />} />
         <Route path="*" element={<NotFound />} />
 
         {/* Dashboard */}

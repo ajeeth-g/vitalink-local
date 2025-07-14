@@ -17,6 +17,10 @@ export default function Registered() {
         }, 2000);
     }
 
+    const handleCreateMedicalFile = () => {
+        navigate('/medical-file');
+    }
+
     return (
         <div className='grid grid-cols-1 md:grid-cols-2 h-screen'>
             {/* LEFT PANEL */}
@@ -33,7 +37,7 @@ export default function Registered() {
                         <img src="/Registered.svg" alt="People" />
                         <p className='text-sm text-center mt-8 w-2/3'>You can log in to your account and start working with medical records</p>
                         <div className='flex flex-col gap-2 w-full px-8 mt-8'>
-                            <Button onClick={() => {}} variant='primary' className='w-full'>
+                            <Button onClick={handleCreateMedicalFile} variant='primary' className='w-full'>
                                 <img width={18} height={18} src="/Person.svg" alt="Patient" />
                                 <span>Create my medical file now</span>
                             </Button>
