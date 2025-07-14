@@ -54,7 +54,7 @@ export default function AppointmentHome() {
 
                         <div className="flex items-center justify-center">
                             <img src="/clock.svg" alt="Time Icon" className="w-4 h-4" />
-                            <div className="mx-1 text-sm">14h15</div>
+                            <div className="mx-1 text-sm tracking-wide">14h15</div>
                         </div>
 
                         <div className="flex items-center justify-center">
@@ -72,9 +72,9 @@ export default function AppointmentHome() {
                                 contentStyle={{ borderRadius: '10px', width: '80%', maxWidth: '250px' }}
                             >
                                 <div className="p-4 space-y-2 text-sm">
-                                    <div>View prescription</div>
+                                    <div className="tracking-wide">View prescription</div>
                                     <div className="border border-gray-200"></div>
-                                    <div>View history</div>
+                                    <div className="tracking-wide">View history</div>
                                 </div>
                             </Popup>
                         </div>
@@ -86,30 +86,30 @@ export default function AppointmentHome() {
                                 <img src="/profile.svg" alt="Profile" className="w-full h-full object-cover" />
                             </div>
                             <div>
-                                <div className="font-bold text-md text-[#14235C]">
+                                <div className="font-bold text-md text-[#14235C] tracking-wide">
                                     Dr. Ftoumata Binta Balade
                                 </div>
-                                <div className="text-gray-400 text-sm">General Practitioner</div>
+                                <div className="text-gray-400 text-sm tracking-wide">General Practitioner</div>
                             </div>
                         </div>
 
-                        <p className="text-gray-700 text-sm mt-4">
+                        <p className="text-gray-700 text-sm mt-4 tracking-wide">
                             Type of consultation: General medicine follow-up consultation
                         </p>
                     </div>
 
                     {option === 'toCome' ? (
                         <div className="px-4 pb-4">
-                            <button className="w-full sm:w-auto flex justify-center rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100  sm:ml-auto">
+                            <button className="w-full sm:w-auto flex justify-center rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100  sm:ml-auto tracking-wide">
                                 Book again
                             </button>
                         </div>
                     ) : (
                         <div className="flex flex-col sm:flex-row justify-end gap-2 px-4 pb-4">
-                            <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100">
+                            <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
                                 Change the date
                             </button>
-                            <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100">
+                            <button className="w-full sm:w-auto rounded-full text-sm font-bold text-blue-500 bg-white py-2 px-4 border-2 border-blue-100 tracking-wide">
                                 Cancel
                             </button>
                         </div>

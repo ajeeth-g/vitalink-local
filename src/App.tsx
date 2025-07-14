@@ -8,7 +8,6 @@ import {
   Registered,
   NotFound,
   Home,
-  Appointment,
   Document,
   Messages,
   Account,
@@ -16,11 +15,8 @@ import {
   Help,
   UpdatePassword,
   MedicalFileSettingsPage,
-  MedicalFileCreatePage1,
   MedicalFileCreatePage2,
-  AppointmentLayout,
   AppointmentHome,
-  Speciality,
 } from "@/pages";
 import { DashboardLayout } from "@/components/layout";
 
@@ -51,7 +47,6 @@ export default function App() {
             element={<MedicalFileCreatePage2 />}
           />
           <Route path="appointments" element={<AppointmentHome />} />
-          <Route path="/dashboard/speciality" element={<Speciality />} />
           <Route path="/dashboard/documents" element={<Document />} />
           <Route path="/dashboard/messages" element={<Messages />} />
           <Route path="/dashboard/account" element={<Account />} />

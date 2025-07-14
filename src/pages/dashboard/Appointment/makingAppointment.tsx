@@ -49,15 +49,15 @@ export default function MakingAppointment() {
                     </div>
 
                     <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
-                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold">
+                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
                             Dr. Ftoumata Binta Balade
                         </div>
-                        <div className="text-gray-400 text-sm mb-2">General Practitioner</div>
+                        <div className="text-gray-400 text-sm mb-2 tracking-wide">General Practitioner</div>
                     </div>
                 </div>
             </div>
 
-            <div className="text-[18px] sm:text-[20px] text-[#14235C] mb-2">
+            <div className="text-[15px] sm:text-[15px] text-[#14235C] mb-2 tracking-wide">
                 Who are you making this appointment for?
             </div>
 
@@ -71,7 +71,7 @@ export default function MakingAppointment() {
                                 : 'bg-white text-blue-900'
                             }`}
                     >
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 text-[15px] sm:text-[15px]">
                             <img
                                 src={option.icon}
                                 alt={option.label}
@@ -86,22 +86,22 @@ export default function MakingAppointment() {
                             value={option.value}
                             checked={selectedGender === option.value}
                             onChange={(e) => setSelectedGender(e.target.value)}
-                            className="form-radio accent-white"
+                            className="form-radio accent-white text-[15px] sm:text-[15px]"
                         />
                     </label>
                 ))}
             </div>
 
-            <div className="flex justify-between mt-6 gap-4">
-                <button className="flex w-full sm:w-50 rounded-2xl border-2 border-gray-400 text-gray-400 py-2 px-4">
+            <div className="flex justify-between mt-6 gap-4 ">
+                <button className="flex w-full sm:w-50 rounded-2xl border-2 border-gray-400 text-gray-400 py-2 px-4 absolute left-0 bottom-0 ml-2 mb-2">
                     <div>
                         <img src="/profile+.svg" alt="Add" className="w-5 h-5" />
                     </div>
-                    <div className="flex items-center mx-2">Add a loved one</div>
+                    <div className="flex items-center mx-2 text-[15px] sm:text-[15px] tracking-wide">Add a loved one</div>
                 </button>
 
-                <button className="flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center shadow-lg" onClick={handleMakeAppointment}>
-                    <div className="text-[#14235C]">Continue</div>
+                <button className="flex w-full sm:w-50 rounded-2xl border border-gray-300 text-gray-400 py-3 px-4 bg-[#bfd4e9] justify-center items-center shadow-lg absolute right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
+                    <div className="text-[#14235C] text-[15px] sm:text-[15px] tracking-wide">Continue</div>
                 </button>
             </div>
         </div>
