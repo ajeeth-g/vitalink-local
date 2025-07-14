@@ -18,6 +18,8 @@ import {
   MedicalFileSettingsPage,
   MedicalFileCreatePage1,
   MedicalFileCreatePage2,
+  AppointmentLayout,
+  Speciality,
 } from "@/pages";
 import { DashboardLayout } from "@/components/layout";
 
@@ -47,6 +49,13 @@ export default function App() {
             path="medical-file-create-2"
             element={<MedicalFileCreatePage2 />}
           />
+          <Route path="/dashboard/appointment/*" element={<AppointmentLayout />} />
+          <Route path="/dashboard/speciality" element={<Speciality />} />
+          <Route path="/dashboard/documents" element={<Document />} />
+          <Route path="/dashboard/messages" element={<Messages />} />
+          <Route path="/dashboard/account" element={<Account />} />
+          <Route path="/dashboard/help" element={<Help />} />
+          <Route path="/dashboard/settings" element={<Setting />} />
         </Route>
       </Routes>
     </div>
