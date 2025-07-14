@@ -90,9 +90,11 @@ export default function MedicalFileCreatePage1() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <ProfileAvatar imageUrl={avatar} onEditClick={handleProfileClicked} />
+        <div className="flex justify-center md:justify-start">
+          <ProfileAvatar imageUrl={avatar} onEditClick={handleProfileClicked} />
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Gender Selection */}
           <div className="col-span-2">
             <ChipGroup
@@ -100,12 +102,11 @@ export default function MedicalFileCreatePage1() {
               items={["Female", "Male"]}
               selected={formData.gender}
               onSelect={handleGenderSelect}
-              direction="row"
             />
           </div>
 
           {/* NIN */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="NIN (identification number)"
               name="nin"
@@ -116,7 +117,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Name */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Name and surname"
               name="firstName"
@@ -128,7 +129,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Date of Birth */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Date of birth"
               name="dateOfBirth"
@@ -139,7 +140,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Language of Communication */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <ChipGroup
               label="Language of communication"
               items={["French", "English", "Soussou", "Some", "Little ones"]}
@@ -163,24 +164,26 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Phone Number */}
-          <div className="col-span-1">
-            <label className="block text-lg font-normal text-slate-700 mb-1">
+          <div className="col-span-2 md:col-span-1">
+            <label className="block text-base sm:text-lg font-normal text-slate-700 mb-1">
               Phone number
             </label>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row  gap-2">
               <CustomDropdown items={phoneNumbers} />
 
-              <TextInput
-                name="phone"
-                value={formData.emergencyName}
-                onChange={handleChange}
-                placeholder="|(xxx) xxx-xxx"
-              />
+              <div className="flex flex-col md:flex-row w-full gap-2">
+                <TextInput
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="|(xxx) xxx-xxx"
+                />
+              </div>
             </div>
           </div>
 
           {/* Email */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Email"
               name="email"
@@ -191,7 +194,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Residential Address */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Residential address"
               name="address"
@@ -202,7 +205,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Would */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Would"
               name="would"
@@ -213,7 +216,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Municipality/District */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Municipality/District"
               name="municipality"
@@ -224,7 +227,7 @@ export default function MedicalFileCreatePage1() {
           </div>
 
           {/* Paye */}
-          <div className="col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <TextInput
               label="Paye"
               name="paye"
@@ -255,7 +258,7 @@ export default function MedicalFileCreatePage1() {
               <label className="block text-lg font-normal text-slate-700 mb-1">
                 Phone number
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <CustomDropdown items={phoneNumbers} />
 
                 <TextInput
@@ -270,7 +273,7 @@ export default function MedicalFileCreatePage1() {
         </div>
 
         {/* Buttons */}
-        <div className="flex justify-end gap-4 pt-4">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-4 pt-4">
           <Button onClick={handleCancel} type="button" variant="secondary">
             Cancel
           </Button>
