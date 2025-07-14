@@ -9,3 +9,10 @@ export type Appointment = {
     notes: string;
     id: number;
 }
+
+export type Specialist = {
+    name: string;
+    speciality: string;
+    image: string;
+    id: number;
+}

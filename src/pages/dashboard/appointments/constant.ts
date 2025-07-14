@@ -44,3 +44,80 @@ export const passedAppointments = [
         id: 4,
     }
 ]
+
+
+export const specialistsArr = [
+    {
+      name: "Dr. Arjun Menon",
+      speciality: "Dermatologist",
+      image: "/avatar.svg",
+      id: 1,
+    },
+    {
+      name: "Dr. Leena Thomas",
+      speciality: "Cardiologist",
+      image: "/avatar.svg",
+      id: 2,
+    },
+    {
+      name: "Dr. Ravi Kumar",
+      speciality: "Orthopedic Surgeon",
+      image: "/avatar.svg",
+      id: 3,
+    },
+    {
+      name: "Dr. Sara Ahmed",
+      speciality: "Pediatrician",
+      image: "/avatar.svg",
+      id: 4,
+    },
+    {
+      name: "Dr. David Chen",
+      speciality: "Neurologist",
+      image: "/avatar.svg",
+      id: 5,
+    },
+    {
+      name: "Dr. Priya Nair",
+      speciality: "ENT Specialist",
+      image: "/avatar.svg",
+      id: 6,
+    },
+    {
+      name: "Dr. Arjun Menon",
+      speciality: "Dermatologist",
+      image: "/avatar.svg",
+      id: 1,
+    },
+    {
+      name: "Dr. Leena Thomas",
+      speciality: "Cardiologist",
+      image: "/avatar.svg",
+      id: 2,
+    },
+    {
+      name: "Dr. Ravi Kumar",
+      speciality: "Orthopedic Surgeon",
+      image: "/avatar.svg",
+      id: 3,
+    },
+    {
+      name: "Dr. Sara Ahmed",
+      speciality: "Pediatrician",
+      image: "/avatar.svg",
+      id: 4,
+    },
+    {
+      name: "Dr. David Chen",
+      speciality: "Neurologist",
+      image: "/avatar.svg",
+      id: 5,
+    },
+    {
+      name: "Dr. Priya Nair",
+      speciality: "ENT Specialist",
+      image: "/avatar.svg",
+      id: 6,
+    },
+  ];
+  

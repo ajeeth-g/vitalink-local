@@ -17,7 +17,7 @@ export default function AppointmentHome() {
     const [option, setOption] = useState("toCome");
 
     const handleMakeAppointment = () => {
-        navigate("/dashboard/appointment/speciality");
+        navigate("/dashboard/appointments/new");
     };
 
     const handlePassed = () => {
@@ -43,12 +43,12 @@ export default function AppointmentHome() {
 
             {/* Appointment buttons */}
             <div className="mb-4">
-                <AppointmentButtons onToCome={handleToCome} onPassed={handlePassed} />
+                <AppointmentButtons onMakeAppointment={handleMakeAppointment} onToCome={handleToCome} onPassed={handlePassed} />
             </div>
 
             {/* No Appointments */}
             {!appointments.length && <div className="flex justify-center w-full h-full">
-                <NoAppointments />
+                <NoAppointments onMakeAppointment={handleMakeAppointment} />
             </div>}
 
             {appointments.length > 0 && 
