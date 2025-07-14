@@ -14,10 +14,16 @@ export default function AppointmentButtons({ onToCome, onPassed, onMakeAppointme
                 <Button variant="secondary" onClick={onToCome}>To Come</Button>
                 <Button onClick={onPassed}>Passed</Button>
             </div>
-            <Button className="md:flex hidden" onClick={onMakeAppointment}>
-                <Icon src="/plus.svg" alt="Make an appointment" />
-                <span>Make an appointment</span>
-            </Button>
+           <button
+                    className="flex w-[258px] h-[48px] rounded-[10px] gap-[8px] bg-[#85B1F8] items-center justify-center self-center sm:self-auto"
+                >
+                    <div className="w-[24px] h-[24px]">
+                        <img src="/plus.svg" alt="Date Icon" />
+                    </div>
+                    <div className="w-[166px] h-[20px] text-white text-[16px] font-[500]">
+                        Make an appointment
+                    </div>
+                </button>
         </div>
     )
 }

@@ -48,7 +48,7 @@ export default function SpecialistProfile() {
     const [specialist, setSpecialist] = useState<Specialist | null>(null);
 
     const handleMakeAppointment = () => {
-        navigate("/dashboard/appointment/makingappointment");
+        navigate(`/dashboard/making-appointments/${id}`);
     };
 
     useEffect(() => {
@@ -63,165 +63,142 @@ export default function SpecialistProfile() {
             {/* Breadcrumbs */}
             <div className="flex py-2 border-b border-[#dde3e9] mb-4">
                 <Breadcrumbs items={[
-                        <Link to="/dashboard" className="flex items-center gap-2">
-                            <Icon src="/home.svg" alt="Home" className="w-5 h-5" />Home
-                        </Link>,
-                        <Link to="/dashboard/appointments" className="flex items-center gap-2">
-                            Appointment
-                        </Link>,
-                        <span>Specialist</span>
-                    ]} 
+                    <Link to="/dashboard" className="flex items-center gap-2">
+                        <Icon src="/home.svg" alt="Home" className="w-5 h-5" />Home
+                    </Link>,
+                    <Link to="/dashboard/appointments" className="flex items-center gap-2">
+                        Appointment
+                    </Link>,
+                    <span>Specialist</span>
+                ]}
                 />
             </div>
 
             {/* Header Desktop */}
-            <div className="hidden md:flex flex-col justify-between mb-4">
-                <div className="flex justify-between w-full">
-                    <div className="flex flex-wrap gap-4 w-full">
-                        <div className="rounded-full">
-                            <Icon src="/avatar.svg" alt="Profile" className="w-27 h-27" />
-                        </div>
-
-                        <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
-                            <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
-                                {specialist?.name}
+            <div className="overflowX-hidden">
+                <div className="hidden md:flex flex-col justify-between mb-4">
+                    <div className="flex justify-between">
+                        <div className="flex flex-wrap gap-4 ">
+                            <div className="rounded-full">
+                                <Icon src="/avatar.svg" alt="Profile" className="w-27 h-27" />
                             </div>
-                            <div className="text-gray-400 text-sm mb-2 tracking-wide">{specialist?.speciality}</div>
-                            <Button>
-                                <Icon src="/plus.svg" alt="Make an appointment" />
-                                <span>Make an appointment</span>
-                            </Button>
-                        </div>
-                    </div>
 
-                    <div className="flex">
-                        <img src="/like.png" className="w-8 h-8 sm:w-10 sm:h-10" alt="Like" />
-                        <img src="/share.png" className="w-8 h-8 sm:w-10 sm:h-10" alt="Share" />
+                            <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
+                                <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
+                                    {specialist?.name}
+                                </div>
+                                <div className="text-gray-400 text-sm mb-2 tracking-wide">{specialist?.speciality}</div>
+                                <Button onClick={handleMakeAppointment}>
+                                    <Icon src="/plus.svg" alt="Make an appointment" />
+                                    <span>Make an appointment</span>
+                                </Button>
+                            </div>
+                        </div>
+
+                        <div className="flex">
+                            <img src="/like.png" className="w-8 h-8 sm:w-10 sm:h-10" alt="Like" />
+                            <img src="/share.png" className="w-8 h-8 sm:w-10 sm:h-10" alt="Share" />
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            {/* Header mobile */}
-            <div className="md:hidden flex flex-col items-center">
-                <div>
-                    <Icon src="/avatar.svg" alt="Profile" className="w-27 h-27" />
-                </div>
-
-                <div className="flex flex-col justify-center items-center mt-2">
-                    <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
-                        {specialist?.name}
-                    </div>
-                    <div className="text-gray-400 text-sm mb-2 tracking-wide">{specialist?.speciality}</div>
-                    <Button>
-                        <Icon src="/plus.svg" alt="Make an appointment" />
-                        <span>Make an appointment</span>
-                    </Button>
-                </div>
-                <div className="flex mt-2">
-                    <img src="/like.png" className="w-8 h-8 sm:w-10 sm:h-10" alt="Like" />
-                    <img src="/share.png" className="w-8 h-8 sm:w-10 sm:h-10" alt="Share" />
-                </div>
-            </div>
-
-            {/* Box 1 */}
-            <div className="flex flex-col bg-white rounded-lg mt-2 border-3 border-[#94afa8] p-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 h-full">
-                    <div className="flex flex-col h-full p-2">
-                        {/* Address */}
-                        <div>
-                            <div className="flex gap-2 items-center">
-                                <Icon src="/location2.svg" alt="language" />
-                                <span>Address</span>
-                            </div>
-                            <div className="mt-4 md:pr-8">
-                                <p className="text-sm">{specialist?.address}</p>
-                            </div>
+                <div className="flex flex-col lg:flex-row gap-6 border-[3px] border-gray-200 bg-white rounded-xl p-5">
+                    <div className="flex-1 mb-4 lg:mb-0 w-[436px] h-[74px]">
+                        <div className="flex gap-4 items-center">
+                            <img src="/address.png" className="w-5 h-5" alt="icon" />
+                            <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Addresses</div>
+                        </div>
+                        <div className="text-[14px] lg:text-[14px] text-[#14235C] mt-3 tracking-wide font-[500]">
+                            Ignace Deen Hospital, Republic Avenue, Conakry, Guinea
                         </div>
                     </div>
 
+                    <div className="flex-1">
+                        <div className="flex flex-col gap-4">
+                            <div className="flex gap-4 items-center">
+                                <img src="/phone.png" className="w-5 h-5" alt="icon" />
+                                <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Phone:</div>
+                                <div className="text-[14px] text-[#14235C] tracking-wide font-[400]">+224652587445</div>
+                            </div>
 
-                    {/* Right side */}
-                    <div className="flex flex-col h-full p-2 gap-2">
-                        {/* Phone */}
-                        <div className="flex justify-start gap-4">
-                            <div className="flex gap-2 items-center">
-                                <Icon src="/phone2.svg" alt="language" />
-                                <span>Phone</span>
+                            <div className="flex gap-4 items-center">
+                                <img src="/time.png" className="w-5 h-5" alt="icon" />
+                                <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Working Hours:</div>
+                                <div className="text-[14px] text-[#14235C] tracking-wide font-[400]">From 8 a.m. to 6 p.m.</div>
                             </div>
-                            <span>{specialist?.phone}</span>
-                        </div>
-                        {/* Phone */}
-                        <div className="flex justify-start gap-4 flex-wrap mt-2">
-                            <div className="flex gap-2 items-center">
-                                <Icon src="/clock2.svg" alt="language" />
-                                <span>Working Hours</span>
-                            </div>
-                            <span>From {specialist?.workingHours}</span>
                         </div>
                     </div>
-
-                    
                 </div>
-            </div>
 
-            {/* Box 2 */}
-            <div className="flex flex-col bg-white rounded-lg h-full mt-2 border-3 border-[#94afa8] p-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 h-full">
-                    <div className="flex flex-col h-full p-2">
-                        {/* Presentation */}
-                        <div>
-                            <div className="flex gap-2 items-center">
-                                <Icon src="/medical2.svg" alt="language" />
-                                <span>Presentation</span>
+                <div className="flex flex-col lg:flex-row  border-[3px] border-gray-200 bg-white rounded-xl p-5 mt-5 lg:grid grid-cols-2 gap-[132px]" >
+                    <div className="flex flex-col">
+                        <div className="flex gap-4 items-center w-[375px] h-[30px] gap-[10px]">
+                            <div className="w-[20px] h-[20px]">
+                                <img src="/doctor.svg" className="" alt="icon" />
                             </div>
-                            <div className="mt-4 md:pr-8">
-                                <p className="text-sm">{specialist?.summary}</p>
-                            </div>
+                            <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Prensentation</div>
+                        </div>
+                        <div className="text-[14px] lg:text-[14px] text-[#14235C]  tracking-wide gap-[10px] mt-2 font-[400]">
+                            I have extensive experience in my field, providing high-quality services to my patients. I graduated from renowned educational institutions and completed continuing education courses, which allows me to apply modern treatment methods. My approach to patients is to listen carefully, taking into account their individual characteristics, and offer the most effective solution. I strive to build trusting relationships
                         </div>
 
-                        {/* Areas of Expertise */}
-                        <div className="flex gap-1 mt-4 flex-wrap">
-                            {
-                                specialist?.areasOfExpertise.map((area) => (
-                                    <Pill label={area} />
-                                ))
-                            }
+                        <div className="flex flex-wrap  gap-[8px]">
+                            {genderOptions.map((option) => (
+                                <div className="mt-5">
+                                    <button type="button" className=" h-[32px] bg-white  border-2 border-[#90B0D8]  rounded-[12px] text-[15px] sm:text-[15px] text-[#14235C] px-5 py-2.5 flex justify-center items-center font-[400]">
+                                        {option.label}
+                                    </button>
+
+                                </div>
+                            ))}
                         </div>
                     </div>
-
-
-                    {/* Right side */}
-                    <div className="flex flex-col h-full p-2">
-                        {/* Languages */}
-                        <div>
-                            <div className="flex gap-1 items-center">
-                                <Icon src="/globe.svg" alt="language" />
-                                <span>Language of Communication</span>
+                    <div className="flex flex-col">
+                        <div className="flex gap-4 items-center w-[375px] h-[30px] gap-[10px]">
+                            <div className="w-[20px] h-[20px]">
+                                <img src="/globe.svg" className="" alt="icon" />
                             </div>
-                            <div className="mt-4 flex gap-2 flex-wrap">
-                                {specialist?.languages.map((language) => (
-                                    <Pill label={language} />
-                                ))}
-                            </div>
+                            <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Language of communication</div>
                         </div>
 
-                        {/* Payment Methods */}
-                        <div className="mt-4">
-                            <div className="flex gap-1 items-center">
-                                <Icon src="/wallet.svg" alt="language" />
-                                <span>Payment Methods</span>
+                        <div className="flex flex-wrap  gap-[8px]">
+                            {genderOptions.map((option) => (
+                                <div className="mt-2">
+                                    <button type="button" className=" h-[32px] bg-white  border-2 border-[#90B0D8] font-[400] rounded-[12px] text-[15px] sm:text-[15px] text-[#14235C] px-5 py-2.5 flex justify-center items-center">
+                                        {option.label}
+                                    </button>
+
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex gap-4 items-center w-[375px] h-[30px] gap-[10px] mt-5">
+                            <div className="w-[20px] h-[20px]">
+                                <img src="/payment.svg" className="" alt="icon" />
                             </div>
-                            <div className="mt-2 flex gap-2 flex-wrap">
-                                {specialist?.paymentMethods.map((paymentMethod) => (
-                                    <Pill label={paymentMethod} />
-                                ))}
-                            </div>
+                            <div className="text-[16px] lg:text-[16px] text-[#14235C] tracking-wide font-[500]">Payments Method</div>
+                        </div>
+
+                        <div className="flex flex-wrap  gap-[8px]">
+                            {genderOptions.map((option) => (
+                                <div className="mt-2">
+                                    <button type="button" className=" h-[32px] bg-white  border-2 border-[#90B0D8] font-[400] rounded-[12px] text-[15px] sm:text-[15px] text-[#14235C] px-5 py-2.5 flex justify-center items-center">
+                                        {option.label}
+                                    </button>
+
+                                </div>
+                            ))}
                         </div>
                     </div>
-
-                    
                 </div>
+
             </div>
         </div>
     )
 }
+
+
+
+
+
+

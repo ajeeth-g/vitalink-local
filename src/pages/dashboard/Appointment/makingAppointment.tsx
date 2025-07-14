@@ -1,5 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import Button from '@/components/ui/Button';
+import Icon from '@/components/widgets/Icon';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { specialistsArr } from '../../../pages/dashboard/appointments/constant';
+import type { Specialist } from '../../../pages/dashboard/appointments/types';
 
 interface GenderOption {
     label: string;
@@ -33,36 +37,60 @@ const genderOptions: GenderOption[] = [
 export default function MakingAppointment() {
     const navigate = useNavigate();
     const [selectedGender, setSelectedGender] = useState('');
+    const { id } = useParams();
+    console.log(id)
+
+    const [specialist, setSpecialist] = useState<Specialist | null>(null);
+    console.log(specialist)
     const handleMakeAppointment = () => {
-        navigate("/dashboard/appointment/category");
+        navigate(`/dashboard/date-appointment/${id}`);
     };
+
+    const handleMakeAppointments = () => {
+        navigate("/dashboard/appointment/medicalPage");
+    };
+
+    useEffect(() => {
+        const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));
+        if (specialist) {
+            setSpecialist(specialist);
+        }
+    }, [id]);
+
+    useEffect(() => {
+        const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));
+        if (specialist) {
+            setSpecialist(specialist);
+        }
+    }, [id]);
     return (
         <div className="">
-            <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-10 p-4">
-                <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 items-center">
-                    <div className="rounded-full">
-                        <img
-                            src="/profile.svg"
-                            alt="Profile"
-                            className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-full"
-                        />
+            <div className="hidden md:flex flex-col mb-4">
+                <div className="flex justify-between">
+                    <div className="flex flex-wrap gap-[20px] ">
+                        <div className="rounded-full">
+                            <Icon src="/avatar.svg" alt="Profile" className="w-27 h-27" />
+                        </div>
+
+                        <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
+                            <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
+                                {specialist?.name}
+                            </div>
+                            <div className="text-gray-400 text-sm mb-2 tracking-wide">{specialist?.speciality}</div>
+
+                        </div>
                     </div>
 
-                    <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
-                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
-                            Dr. Ftoumata Binta Balade
-                        </div>
-                        <div className="text-gray-400 text-sm mb-2 tracking-wide">General Practitioner</div>
-                    </div>
+
                 </div>
             </div>
 
-            <div className="text-[20px] sm:text-[20px] text-[#14235C] mb-2 tracking-wide font-[400]">
-                Who are you making this appointment for?
+            <div className="text-[20px] sm:text-[20px] text-[#14235C] mb-2 mt-10 tracking-wide font-[400]">
+                Who are you making this appointment for
             </div>
 
             <div className="w-full grid grid-flow-col grid-rows-2 gap-2 sm:grid grid-flow-col grid-rows-2 gap-2 ">
-                
+
                 {genderOptions.map((option) => (
                     <label
                         key={option.value}
@@ -74,15 +102,15 @@ export default function MakingAppointment() {
                     >
                         <div className="flex gap-[12px]">
                             <div className="flex  text-[15px] sm:text-[15px] w-[32px] h-[32px] ">
-                            <img
-                                src={option.icon}
-                                alt={option.label}
-                                className=""
-                            />
+                                <img
+                                    src={option.icon}
+                                    alt={option.label}
+                                    className=""
+                                />
                             </div>
                             <div className='flex flex-col justify-center'>
-                            <div className='font-[500] text-[16px] text-[#14235C]'>{option.label}</div>
-                            <div className='font-[400] text-[14px] text-[#93AFA8]'>{option.value}</div>
+                                <div className='font-[500] text-[16px] text-[#14235C]'>{option.label}</div>
+                                <div className='font-[400] text-[14px] text-[#93AFA8]'>{option.value}</div>
                             </div>
                         </div>
 
@@ -99,7 +127,7 @@ export default function MakingAppointment() {
             </div>
 
             <div className="flex justify-between mt-6 gap-4 ">
-                <button className="flex w-full sm:w-50 rounded-2xl border-2 border-gray-400 text-gray-400 py-2 px-4  left-0 bottom-0 ml-2 mb-2">
+                <button className="flex w-full sm:w-50 rounded-2xl border-2 border-gray-400 text-gray-400 py-2 px-4  left-0 bottom-0 ml-2 mb-2" onClick={handleMakeAppointments}>
                     <div className='flex items-center justify-center'>
                         <img src="/profile+.svg" alt="Add" className="w-5 h-5 " />
                     </div>

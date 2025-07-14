@@ -1,5 +1,8 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import type { Specialist } from '../appointments/types';
+import { specialistsArr } from '../appointments/constant';
+import { Icon } from '@/components/widgets';
 
 interface GenderOption {
     label: string;
@@ -82,28 +85,41 @@ export default function Category() {
 
     const [selectedGender, setSelectedGender] = useState('');
     const [selected, setSelected] = useState('yes')
+    const { id } = useParams();
+    console.log(id)
+
+    const [specialist, setSpecialist] = useState<Specialist | null>(null);
+    console.log(specialist)
     const handleMakeAppointment = () => {
-        navigate("/dashboard/appointment/dateappointment");
+        navigate(`/dashboard/dateappointment/${id}`);
     };
+    useEffect(() => {
+        const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));
+        if (specialist) {
+            setSpecialist(specialist);
+        }
+    }, [id]);
+
 
     return (
         <div className="">
-            <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-10 p-4">
-                <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 items-center">
-                    <div className="rounded-full">
-                        <img
-                            src="/profile.svg"
-                            alt="Profile"
-                            className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-full"
-                        />
+            <div className="hidden md:flex flex-col mb-4">
+                <div className="flex justify-between">
+                    <div className="flex flex-wrap gap-[20px] ">
+                        <div className="rounded-full">
+                            <Icon src="/avatar.svg" alt="Profile" className="w-27 h-27" />
+                        </div>
+
+                        <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
+                            <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
+                                {specialist?.name}
+                            </div>
+                            <div className="text-gray-400 text-sm mb-2 tracking-wide">{specialist?.speciality}</div>
+
+                        </div>
                     </div>
 
-                    <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
-                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
-                            Dr. Ftoumata Binta Balade
-                        </div>
-                        <div className="text-gray-400 text-sm mb-2 tracking-wide">General Practitioner</div>
-                    </div>
+
                 </div>
             </div>
             <div className='w-[445px] h-[112px]'>

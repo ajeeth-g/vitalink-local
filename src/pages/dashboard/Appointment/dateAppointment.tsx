@@ -1,8 +1,10 @@
-import { isEmpty } from "lodash";
 import moment from "moment";
 import { use, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Select from "react-select";
+import type { Specialist } from "../appointments/types";
+import { specialistsArr } from "../appointments/constant";
+import { Icon } from "@/components/widgets";
 
 const customStyles = {
     control: (provided: any) => ({
@@ -86,7 +88,11 @@ export default function DateAppointment() {
     const navigate = useNavigate();
     const [selectedOptions, setSelectedOptions]: any = useState([]);
     const [hours, setHours]: any = useState();
+    const { id } = useParams();
+    console.log(id)
 
+    const [specialist, setSpecialist] = useState<Specialist | null>(null);
+    console.log(specialist)
     const start = moment().startOf('day');
     const end = moment().endOf('day');
     console.log('start' + start)
@@ -107,27 +113,35 @@ export default function DateAppointment() {
     }
 
     const handleMakeAppointment = () => {
-        navigate("/dashboard/appointment/confirm");
+        navigate(`/dashboard/confirm-appointment/${id}`);
     };
+
+        useEffect(() => {
+            const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));
+            if (specialist) {
+                setSpecialist(specialist);
+            }
+        }, [id]);
 
     return (
         <div className=" ">
-            <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-10 p-4">
-                <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 items-center">
-                    <div className="rounded-full">
-                        <img
-                            src="/profile.svg"
-                            alt="Profile"
-                            className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-full"
-                        />
+            <div className="hidden md:flex flex-col mb-4">
+                <div className="flex justify-between">
+                    <div className="flex flex-wrap gap-[20px] ">
+                        <div className="rounded-full">
+                            <Icon src="/avatar.svg" alt="Profile" className="w-27 h-27" />
+                        </div>
+
+                        <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
+                            <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
+                                {specialist?.name}
+                            </div>
+                            <div className="text-gray-400 text-sm mb-2 tracking-wide">{specialist?.speciality}</div>
+
+                        </div>
                     </div>
 
-                    <div className="flex flex-col justify-center items-center sm:items-start text-center sm:text-left">
-                        <div className="text-[18px] sm:text-[20px] text-[#14235C] font-semibold tracking-wide">
-                            Dr. Ftoumata Binta Balade
-                        </div>
-                        <div className="text-gray-400 text-sm mb-2 tracking-wide">General Practitioner</div>
-                    </div>
+
                 </div>
             </div>
             <div className="text-[16px] sm:text-[15px] text-[#14235C]  tracking-wide h-[44px] w-[454px] font-[400]">
@@ -150,7 +164,7 @@ export default function DateAppointment() {
 
                 }}
             />
-            <div className="flex justify-end bottom-0 gap-4 ">
+            <div className="flex justify-end  ">
                <button className="flex w-[174px] h-[56px] rounded-[16px] text-gray-400 py-3 px-4 bg-[#90B0D8] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
                    <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
                </button>

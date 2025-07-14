@@ -21,6 +21,10 @@ import {
 } from "@/pages";
 import { DashboardLayout } from "@/components/layout";
 import SpecialistProfile from "./pages/dashboard/appointments/SpecialistProfile";
+import MakingAppointment from "./pages/dashboard/Appointment/makingAppointment";
+import Category from "./pages/dashboard/Appointment/category";
+import DateAppointment from "./pages/dashboard/Appointment/dateAppointment";
+import ConfirmAppointment from "./pages/dashboard/Appointment/confirmAppointment";
 
 export default function App() {
   return (
@@ -51,6 +55,13 @@ export default function App() {
           <Route path="appointments" element={<AppointmentHome />} />
           <Route path="appointments/new" element={<NewAppointment />} />
           <Route path="specialists/:id" element={<SpecialistProfile />} />
+          <Route path="making-appointments/:id" element={<MakingAppointment />} />
+          <Route path="category/:id" element={<Category />} />
+          <Route path="date-appointment/:id" element={<DateAppointment />} />
+                    <Route path="confirm-appointment/:id" element={<ConfirmAppointment />} />
+
+
+
           <Route path="/dashboard/documents" element={<Document />} />
           <Route path="/dashboard/messages" element={<Messages />} />
           <Route path="/dashboard/account" element={<Account />} />
