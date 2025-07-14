@@ -1,26 +1,24 @@
-import { Routes, Route } from "react-router-dom";
+import { DashboardLayout } from "@/components/layout";
 import {
-  Login,
-  UserType,
-  Register,
-  ForgotPassword,
-  VerifyOTP,
-  Registered,
-  NotFound,
-  Home,
-  Appointment,
   Document,
-  Messages,
-  Account,
-  Setting,
+  ForgotPassword,
   Help,
-  UpdatePassword,
-  MedicalFileSettingsPage,
+  Home,
+  Login,
+  MedicalFile,
   MedicalFileCreatePage1,
   MedicalFileCreatePage2,
-  MedicalFile
+  MedicalFileSettingsPage,
+  Messages,
+  NotFound,
+  Register,
+  Registered,
+  Setting,
+  UpdatePassword,
+  UserType,
+  VerifyOTP
 } from "@/pages";
-import { DashboardLayout } from "@/components/layout";
+import { Route, Routes } from "react-router-dom";
 
 export default function App() {
   return (
