@@ -20,6 +20,7 @@ import {
   NewAppointment,
 } from "@/pages";
 import { DashboardLayout } from "@/components/layout";
+import SpecialistProfile from "./pages/dashboard/appointments/SpecialistProfile";
 
 export default function App() {
   return (
@@ -49,6 +50,7 @@ export default function App() {
           />
           <Route path="appointments" element={<AppointmentHome />} />
           <Route path="appointments/new" element={<NewAppointment />} />
+          <Route path="specialists/:id" element={<SpecialistProfile />} />
           <Route path="/dashboard/documents" element={<Document />} />
           <Route path="/dashboard/messages" element={<Messages />} />
           <Route path="/dashboard/account" element={<Account />} />

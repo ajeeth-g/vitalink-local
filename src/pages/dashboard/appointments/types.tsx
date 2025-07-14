@@ -15,4 +15,11 @@ export type Specialist = {
     speciality: string;
     image: string;
     id: number;
+    summary: string;
+    phone: string;
+    workingHours: string;
+    address: string;
+    languages: string[];
+    paymentMethods: string[];
+    areasOfExpertise: string[];
 }
