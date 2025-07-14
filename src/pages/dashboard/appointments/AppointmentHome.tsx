@@ -23,7 +23,7 @@ export default function AppointmentHome() {
             <div className="flex py-2 border-b border-[#dde3e9] mb-4">
                 <Breadcrumbs items={[
                         <Link to="/dashboard" className="flex items-center gap-2">
-                            <img src="/home.svg" alt="Home" className="w-5 h-5" />Home
+                            <Icon src="/home.svg" alt="Home" className="w-5 h-5" />Home
                         </Link>,
                         <span>Appointment</span>
                     ]} 
