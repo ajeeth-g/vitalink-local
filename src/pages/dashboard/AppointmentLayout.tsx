@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Breadcrumb from "./breacrumb";
 import AppointmentHome from "./Appointment/AppointmentHome";
 import Speciality from "./Appointment/specialitySearch";
-import SpecialityProfile from "./Appointment/specialistProfile";
+import SpecialityProfile from "./appointments/SpecialistProfile";
 import MakingAppointment from "./Appointment/makingAppointment";
 import Category from "./Appointment/category";
 import DateAppointment from "./Appointment/dateAppointment";

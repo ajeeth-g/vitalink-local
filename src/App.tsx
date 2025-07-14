@@ -8,7 +8,6 @@ import {
   Registered,
   NotFound,
   Home,
-  Appointment,
   Document,
   Messages,
   Account,
@@ -16,10 +15,12 @@ import {
   Help,
   UpdatePassword,
   MedicalFileSettingsPage,
-  MedicalFileCreatePage1,
   MedicalFileCreatePage2,
+  AppointmentHome,
+  NewAppointment,
 } from "@/pages";
 import { DashboardLayout } from "@/components/layout";
+import SpecialistProfile from "./pages/dashboard/appointments/SpecialistProfile";
 
 export default function App() {
   return (
@@ -37,7 +38,7 @@ export default function App() {
         {/* Dashboard */}
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Home />} />
-          <Route path="appointments" element={<MedicalFileCreatePage1 />} />
+          {/* <Route path="appointments" element={<MedicalFileCreatePage1 />} /> */}
           <Route path="documents" element={<Document />} />
           <Route path="messages" element={<Messages />} />
           <Route path="account" element={<MedicalFileSettingsPage />} />
@@ -47,6 +48,12 @@ export default function App() {
             path="medical-file-create-2"
             element={<MedicalFileCreatePage2 />}
           />
+          <Route path="appointments" element={<AppointmentHome />} />
+          <Route path="appointments/new" element={<NewAppointment />} />
+          <Route path="specialists/:id" element={<SpecialistProfile />} />
+          <Route path="/dashboard/documents" element={<Document />} />
+          <Route path="/dashboard/messages" element={<Messages />} />
+          <Route path="/dashboard/account" element={<Account />} />
         </Route>
       </Routes>
     </div>
