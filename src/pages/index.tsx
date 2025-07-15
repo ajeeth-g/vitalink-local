@@ -20,3 +20,8 @@ export { default as Messages } from './dashboard/Message';
 export { default as Account } from './dashboard/Account';
 export { default as Setting } from './dashboard/Setting';
 export { default as Help } from './dashboard/Help';
+
+export { default as AppointmentHome } from './dashboard/appointments/AppointmentHome';
+export { default as NewAppointment } from './dashboard/appointments/NewAppointment';
+
+export * as Appointments from './dashboard/appointments';

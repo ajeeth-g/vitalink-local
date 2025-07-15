@@ -53,7 +53,7 @@ export default function MedicalFileCreatePage2() {
     vaccinationsSelected: [] as string[],
     socialFactorsSelected: [] as string[],
   });
-
+console.log(formData)
   const handleSingleSelect = (field: keyof typeof formData, value: string) => {
     setFormData({ ...formData, [field]: value });
   };

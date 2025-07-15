@@ -10,6 +10,7 @@ import {
   MedicalFileCreatePage2,
   MedicalFileSettingsPage,
   Messages,
+  NewAppointment,
   NotFound,
   Register,
   Registered,
@@ -19,6 +20,12 @@ import {
   VerifyOTP
 } from "@/pages";
 import { Route, Routes } from "react-router-dom";
+import SpecialistProfile from "./pages/dashboard/appointments/SpecialistProfile";
+import MakingAppointment from "./pages/dashboard/Appointment/makingAppointment";
+import Category from "./pages/dashboard/Appointment/category";
+import DateAppointment from "./pages/dashboard/Appointment/dateAppointment";
+import ConfirmAppointment from "./pages/dashboard/Appointment/confirmAppointment";
+import AppointmentHome from "./pages/dashboard/appointments/AppointmentHome";
 
 export default function App() {
   return (
@@ -37,7 +44,7 @@ export default function App() {
         {/* Dashboard */}
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Home />} />
-          <Route path="appointments" element={<MedicalFileCreatePage1 />} />
+          {/* <Route path="appointments" element={<MedicalFileCreatePage1 />} /> */}
           <Route path="documents" element={<Document />} />
           <Route path="messages" element={<Messages />} />
           <Route path="account" element={<MedicalFileSettingsPage />} />
@@ -47,6 +54,20 @@ export default function App() {
             path="medical-file-create-2"
             element={<MedicalFileCreatePage2 />}
           />
+                    <Route
+            path="medical-file-create-1/:id"
+            element={<MedicalFileCreatePage1 />}
+          />
+          <Route path="appointments" element={<AppointmentHome />} />
+          <Route path="appointments/new" element={<NewAppointment />} />
+          <Route path="specialists/:id" element={<SpecialistProfile />} />
+          <Route path="making-appointments/:id" element={<MakingAppointment />} />
+          <Route path="category/:id" element={<Category />} />
+          <Route path="date-appointment/:id" element={<DateAppointment />} />
+          <Route path="confirm-appointment/:id" element={<ConfirmAppointment />} />
+          <Route path="/dashboard/documents" element={<Document />} />
+          <Route path="/dashboard/messages" element={<Messages />} />
+          <Route path="/dashboard/account" element={<MedicalFileSettingsPage />} />
         </Route>
       </Routes>
     </div>
