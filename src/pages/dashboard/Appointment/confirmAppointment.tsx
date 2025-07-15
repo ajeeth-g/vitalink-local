@@ -4,7 +4,7 @@ import { specialistsArr } from "../appointments/constant";
 import { useEffect, useState } from "react";
 import type { Specialist } from "../appointments/types";
 import { Link, useParams } from "react-router-dom";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, Button } from "@/components/ui";
 
 interface GenderOption {
     label: string;
@@ -16,7 +16,6 @@ const genderOptions: GenderOption[] = [
         label: 'General '
 
     },
-
     {
         label: 'Child',
 
@@ -125,18 +124,18 @@ export default function ConfirmAppointment() {
                 </div>
             </div>
 
-            <div className="flex mt-6  gap-[36px]">
-                <button className="flex lg:w-full w-[446px] h-[52px] rounded-[20px] justify-center items-center bg-[#90B0D8] text-[#EDF8F9]  font-[400] text-[20px] sm:text-[20px] gap-[8px]">
+            <div className="flex gap-2">
+                <Button className="flex-1">
                     <img src="/cancel_appointment.svg" alt="Add" />
                     Cancel this appointment
-                </button>
+                </Button>
 
                 <Popup
                     trigger={
-                        <button className=" flex lg:w-full w-[446px] h-[52px] rounded-[20px] justify-center items-center border-[2px] text-[#90B0D8]  font-[400] text-[20px] sm:text-[20px] gap-[8px]">
+                        <Button variant="secondary" className="flex-1">
                             <img src="/confirm_appointment.svg" alt="Add" />
-                            Cancel this appointment
-                        </button>
+                            Confirm this appointment
+                        </Button>
                     }
                     modal
                     closeOnDocumentClick

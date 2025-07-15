@@ -179,5 +179,38 @@ export const specialistsArr = [
   },
 ];
 
+export const categoryOptions = [
+  {
+    id: 1,
+    name: 'General medicine follow-up consultation',
+  },
+  {
+    id: 2,
+    name: 'Infant — General Medicine Follow-up Consultation',
+  },
+  {
+    id: 3,
+    name: 'Infant — First general medicine follow-up consultation',
+  },
+  {
+    id: 4,
+    name: 'Child — General Medicine Follow-up Consultation'
+  }
+]
+
+export const symptomsOptions = [
+  { "id": 1, "name": "Headache" },
+  { "id": 2, "name": "Pain" },
+  { "id": 3, "name": "Cough" },
+  { "id": 4, "name": "Fever" },
+  { "id": 5, "name": "Fatigue" },
+  { "id": 6, "name": "Swelling" },
+  { "id": 7, "name": "Shortness of breath" },
+  { "id": 8, "name": "Nausea" },
+  { "id": 9, "name": "Vomiting" },
+  { "id": 10, "name": "Chills" },
+  { "id": 11, "name": "Rash" }
+]
+
 
   
