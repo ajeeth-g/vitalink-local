@@ -76,7 +76,7 @@ export default function Login() {
                                 label='Password'
                                 placeholder='Your password'
                                 type={passwordFieldType}
-                                suffixIcon={<Icon width={15} src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
+                                suffixIcon={<Icon src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
                                 onSuffixClick={() => {
                                     setPasswordVisible(!passwordVisible);
                                     setPasswordFieldType(passwordFieldType === 'password' ? 'text' : 'password');
@@ -91,7 +91,7 @@ export default function Login() {
                                     <div className='flex gap-1 items-center'>
                                         Forgot password?
                                         <Tooltip text='Click here to reset your password using your registered email or phone number.'>
-                                            <Icon width={12} src='/info.svg' alt='info' />
+                                            <Icon src='/info.svg' alt='info' />
                                         </Tooltip>
                                     </div>
                                 </Link>

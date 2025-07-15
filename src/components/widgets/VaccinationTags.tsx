@@ -3,7 +3,7 @@ interface VaccinationTagsProps {
 }
 
 export const VaccinationTags = ({ vaccines }: VaccinationTagsProps) => (
-  <div className="flex flex-wrap gap-2">
+  <div className="flex flex-wrap items-center md:items-start gap-2">
     {vaccines.map((vax) => (
       <span
         key={vax}

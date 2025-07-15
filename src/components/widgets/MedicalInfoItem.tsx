@@ -5,7 +5,7 @@ interface MedicalInfoItemProps {
 }
 
 export const MedicalInfoItem = ({ icon, label, value }: MedicalInfoItemProps) => (
-  <div className="flex flex-col gap-4">
+  <div className="flex flex-col items-center lg:items-start gap-4">
     <div className="flex items-center gap-3">
       <img src={icon} alt="" className="w-6 h-6" />
       <span className="text-sm">{label}</span>

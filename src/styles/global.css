@@ -14,7 +14,7 @@ input[type="number"] {
 
 @layer base {
     html {
-        font-family: 'Roboto', sans-serif;
+        font-family: 'Inter', sans-serif;
     }
     
     h1 {
@@ -48,4 +48,8 @@ input[type="number"] {
     a {
         @apply text-base font-normal text-black;
     }
+}
+.card{
+    width:'455px';
+    height:'283.5px'
 }

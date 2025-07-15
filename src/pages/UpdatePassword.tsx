@@ -119,7 +119,7 @@ export default function UpdatePassword() {
                                     required: 'Password is required', 
                                     validate: validatePassword 
                                 })}
-                                suffixIcon={<Icon width={15} src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
+                                suffixIcon={<Icon src={passwordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
                                 onSuffixClick={() => {
                                     setPasswordVisible(!passwordVisible);
                                     setPasswordFieldType(passwordFieldType === 'password' ? 'text' : 'password');
@@ -127,7 +127,7 @@ export default function UpdatePassword() {
                             />
                             <div className='flex gap-1 items-center mt-2'>
                                 <span className={`text-xs ${errors.password ? 'text-red-500 underline' : 'text-gray-400'}`}>Mandatory requirements for a secure password</span>
-                                <div onClick={() => setShowMandatoryRequirements(!showMandatoryRequirements)}><Icon width={12} src='/info.svg' alt='info' /></div>
+                                <div onClick={() => setShowMandatoryRequirements(!showMandatoryRequirements)}><Icon src='/info.svg' alt='info' /></div>
                             </div>
 
                             {/* Real-time password requirements */}
@@ -173,7 +173,7 @@ export default function UpdatePassword() {
                                     required: 'Confirm password is required', 
                                     validate: validateConfirmPassword 
                                 })}
-                                suffixIcon={<Icon width={15} src={confirmPasswordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
+                                suffixIcon={<Icon src={confirmPasswordVisible ? '/eye-open.svg' : '/eye-close.svg'} alt='eye' />}
                                 onSuffixClick={() => {
                                     setConfirmPasswordVisible(!confirmPasswordVisible);
                                     setConfirmPasswordFieldType(confirmPasswordFieldType === 'password' ? 'text' : 'password');

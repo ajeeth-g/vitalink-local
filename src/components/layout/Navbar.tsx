@@ -13,7 +13,7 @@ export default function Navbar({ label }: NavbarProps) {
                     <Icon src="/Bell.svg" alt="Bell" />
                 </div>
                 <div className="rounded-full flex items-center justify-center">
-                    <Icon width={32} height={32} src="/avatar.svg" alt="Avatar" />
+                    <Icon src="/avatar.svg" alt="Avatar" />
                 </div>
                 <Logout />
             </div>

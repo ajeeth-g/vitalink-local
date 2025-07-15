@@ -53,7 +53,7 @@ export default function MedicalFileCreatePage2() {
     vaccinationsSelected: [] as string[],
     socialFactorsSelected: [] as string[],
   });
-
+console.log(formData)
   const handleSingleSelect = (field: keyof typeof formData, value: string) => {
     setFormData({ ...formData, [field]: value });
   };
@@ -135,7 +135,7 @@ export default function MedicalFileCreatePage2() {
               onChange={handleFileChange}
               accept=".pdf,.jpg,.png,.doc,.docx"
             />
-            <span className="text-blue-900 font-medium flex justify-center items-center gap-2">
+            <span className="text-blue-900 font-medium flex justify-center items-center truncate gap-2">
               Upload a file or photo
               <Upload size={18} className="text-blue-900" />
             </span>
