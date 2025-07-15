@@ -131,7 +131,7 @@ export default function AppointmentHome() {
                                         </div>                                </div>
                                     : <>
                                         <div className="flex  mt-2">
-                                            <div className="flex pt-[10px] pb-[10px] pr-[48px] gap-[8px]">
+                                            <div className="flex pt-[10px] pb-[10px] gap-[8px]">
                                                 <div>
                                                     <button className="font-[500] w-[152px] h-[48px] tracking-wide border-[2px] rounded-[100px] border-[#A9C7DD] text-[#A9C7DD] ">
                                                         Change the date

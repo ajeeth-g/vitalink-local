@@ -3,7 +3,8 @@ import Popup from "reactjs-popup";
 import { specialistsArr } from "../appointments/constant";
 import { useEffect, useState } from "react";
 import type { Specialist } from "../appointments/types";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { Breadcrumbs } from "@/components/ui";
 
 interface GenderOption {
     label: string;
@@ -42,6 +43,17 @@ export default function ConfirmAppointment() {
     }, [id]);
     return (
         <>
+        <div className="flex py-2 border-b border-[#dde3e9] mb-4">
+                        <Breadcrumbs items={[
+                            <Link to="/dashboard" className="flex items-center gap-2">
+                                <Icon src="/home.svg" alt="Home" className="w-5 h-5" />Home
+                            </Link>,
+                            <Link to="/dashboard/appointments" className="flex items-center gap-2">
+                                Appointment
+                            </Link>,
+                        ]}
+                        />
+                    </div>
             <div className="hidden md:flex flex-col mb-4">
                 <div className="flex justify-between">
                     <div className="flex flex-wrap gap-[20px] ">

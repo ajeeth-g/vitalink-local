@@ -91,7 +91,7 @@ export default function Category() {
     const [specialist, setSpecialist] = useState<Specialist | null>(null);
     console.log(specialist)
     const handleMakeAppointment = () => {
-        navigate(`/dashboard/dateappointment/${id}`);
+        navigate(`/dashboard/date-appointment/${id}`);
     };
     useEffect(() => {
         const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));

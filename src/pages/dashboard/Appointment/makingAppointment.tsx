@@ -1,9 +1,10 @@
 import Button from '@/components/ui/Button';
 import Icon from '@/components/widgets/Icon';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { specialistsArr } from '../../../pages/dashboard/appointments/constant';
 import type { Specialist } from '../../../pages/dashboard/appointments/types';
+import { Breadcrumbs } from '@/components/ui';
 
 interface GenderOption {
     label: string;
@@ -43,11 +44,11 @@ export default function MakingAppointment() {
     const [specialist, setSpecialist] = useState<Specialist | null>(null);
     console.log(specialist)
     const handleMakeAppointment = () => {
-        navigate(`/dashboard/date-appointment/${id}`);
+        navigate(`/dashboard/category/${id}`);
     };
 
     const handleMakeAppointments = () => {
-        navigate("/dashboard/appointment/medicalPage");
+        navigate(`/dashboard/medical-file-create-1/${id}`);
     };
 
     useEffect(() => {
@@ -65,6 +66,17 @@ export default function MakingAppointment() {
     }, [id]);
     return (
         <div className="">
+            <div className="flex py-2 border-b border-[#dde3e9] mb-4">
+                <Breadcrumbs items={[
+                    <Link to="/dashboard" className="flex items-center gap-2">
+                        <Icon src="/home.svg" alt="Home" className="w-5 h-5" />Home
+                    </Link>,
+                    <Link to="/dashboard/appointments" className="flex items-center gap-2">
+                        Appointment
+                    </Link>,
+                ]}
+                />
+            </div>
             <div className="hidden md:flex flex-col mb-4">
                 <div className="flex justify-between">
                     <div className="flex flex-wrap gap-[20px] ">

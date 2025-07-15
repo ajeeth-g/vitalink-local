@@ -1,10 +1,11 @@
 import moment from "moment";
 import { use, useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Select from "react-select";
 import type { Specialist } from "../appointments/types";
 import { specialistsArr } from "../appointments/constant";
 import { Icon } from "@/components/widgets";
+import { Breadcrumbs } from "@/components/ui";
 
 const customStyles = {
     control: (provided: any) => ({
@@ -19,7 +20,7 @@ const customStyles = {
     menu: (provided: any) => ({
         ...provided,
         width: '454px',
-        
+
         display: 'flex',
         flexWrap: 'wrap',
         padding: '10px',
@@ -116,15 +117,26 @@ export default function DateAppointment() {
         navigate(`/dashboard/confirm-appointment/${id}`);
     };
 
-        useEffect(() => {
-            const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));
-            if (specialist) {
-                setSpecialist(specialist);
-            }
-        }, [id]);
+    useEffect(() => {
+        const specialist = specialistsArr.find((specialist: any) => specialist.id === Number(id));
+        if (specialist) {
+            setSpecialist(specialist);
+        }
+    }, [id]);
 
     return (
         <div className=" ">
+            <div className="flex py-2 border-b border-[#dde3e9] mb-4">
+                <Breadcrumbs items={[
+                    <Link to="/dashboard" className="flex items-center gap-2">
+                        <Icon src="/home.svg" alt="Home" className="w-5 h-5" />Home
+                    </Link>,
+                    <Link to="/dashboard/appointments" className="flex items-center gap-2">
+                        Appointment
+                    </Link>,
+                ]}
+                />
+            </div>
             <div className="hidden md:flex flex-col mb-4">
                 <div className="flex justify-between">
                     <div className="flex flex-wrap gap-[20px] ">
@@ -147,28 +159,81 @@ export default function DateAppointment() {
             <div className="text-[16px] sm:text-[15px] text-[#14235C]  tracking-wide h-[44px] w-[454px] font-[400]">
                 Select the date
             </div>
-            <Select
-                name="players"
-                options={hoursInDay}
-                className="basic-multi-select"
-                placeholder={moment(new Date()).format('dddd, MMMM Do')}
-                classNamePrefix="select"
-                styles={customStyles}
-                value={selectedOptions}
-                onChange={(selectedOptions, actionMeta) => {
-                    setSelectedOptions(selectedOptions)
-                }
-                }
-                components={{
-                    IndicatorSeparator: () => null,
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-4">
+                <Select
+                    name="players"
+                    options={hoursInDay}
+                    className="basic-multi-select"
+                    placeholder={moment(new Date()).format('dddd, MMMM Do')}
+                    classNamePrefix="select"
+                    styles={customStyles}
+                    value={selectedOptions}
+                    onChange={(selectedOptions, actionMeta) => {
+                        setSelectedOptions(selectedOptions)
+                    }
+                    }
+                    components={{
+                        IndicatorSeparator: () => null,
 
-                }}
-            />
-            <div className="flex justify-end  ">
-               <button className="flex w-[174px] h-[56px] rounded-[16px] text-gray-400 py-3 px-4 bg-[#90B0D8] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
-                   <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
-               </button>
-           </div>
+                    }}
+                />
+                <Select
+                    name="players"
+                    options={hoursInDay}
+                    className="basic-multi-select"
+                    placeholder={moment(new Date()).format('dddd, MMMM Do')}
+                    classNamePrefix="select"
+                    styles={customStyles}
+                    value={selectedOptions}
+                    onChange={(selectedOptions, actionMeta) => {
+                        setSelectedOptions(selectedOptions)
+                    }
+                    }
+                    components={{
+                        IndicatorSeparator: () => null,
+
+                    }}
+                />
+                <Select
+                    name="players"
+                    options={hoursInDay}
+                    className="basic-multi-select"
+                    placeholder={moment(new Date()).format('dddd, MMMM Do')}
+                    classNamePrefix="select"
+                    styles={customStyles}
+                    value={selectedOptions}
+                    onChange={(selectedOptions, actionMeta) => {
+                        setSelectedOptions(selectedOptions)
+                    }
+                    }
+                    components={{
+                        IndicatorSeparator: () => null,
+
+                    }}
+                />
+                <Select
+                    name="players"
+                    options={hoursInDay}
+                    className="basic-multi-select"
+                    placeholder={moment(new Date()).format('dddd, MMMM Do')}
+                    classNamePrefix="select"
+                    styles={customStyles}
+                    value={selectedOptions}
+                    onChange={(selectedOptions, actionMeta) => {
+                        setSelectedOptions(selectedOptions)
+                    }
+                    }
+                    components={{
+                        IndicatorSeparator: () => null,
+
+                    }}
+                />
+            </div>
+            <div className="flex justify-end bottom-0 mt-10 ">
+                <button className="flex w-[174px] h-[56px] rounded-[16px] text-gray-400 py-3 px-4 bg-[#90B0D8] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
+                    <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
+                </button>
+            </div>
         </div>
     )
 }
