@@ -5,7 +5,7 @@ import Select from "react-select";
 import type { Specialist } from "../appointments/types";
 import { specialistsArr } from "../appointments/constant";
 import { Icon } from "@/components/widgets";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, Button } from "@/components/ui";
 
 const customStyles = {
     control: (provided: any) => ({
@@ -61,7 +61,7 @@ const customStyles = {
         letterSpacing: '1px'
     }),
 
-    dropdownIndicator: (provided: any, state: any) => ({
+    dropdownIndicator: (provided: any) => ({
         ...provided,
         color: '#14235C',
         fontSize: '18px',
@@ -168,7 +168,7 @@ export default function DateAppointment() {
                     classNamePrefix="select"
                     styles={customStyles}
                     value={selectedOptions}
-                    onChange={(selectedOptions, actionMeta) => {
+                    onChange={(selectedOptions) => {
                         setSelectedOptions(selectedOptions)
                     }
                     }
@@ -185,7 +185,7 @@ export default function DateAppointment() {
                     classNamePrefix="select"
                     styles={customStyles}
                     value={selectedOptions}
-                    onChange={(selectedOptions, actionMeta) => {
+                    onChange={(selectedOptions) => {
                         setSelectedOptions(selectedOptions)
                     }
                     }
@@ -202,7 +202,7 @@ export default function DateAppointment() {
                     classNamePrefix="select"
                     styles={customStyles}
                     value={selectedOptions}
-                    onChange={(selectedOptions, actionMeta) => {
+                    onChange={(selectedOptions) => {
                         setSelectedOptions(selectedOptions)
                     }
                     }
@@ -219,7 +219,7 @@ export default function DateAppointment() {
                     classNamePrefix="select"
                     styles={customStyles}
                     value={selectedOptions}
-                    onChange={(selectedOptions, actionMeta) => {
+                    onChange={(selectedOptions) => {
                         setSelectedOptions(selectedOptions)
                     }
                     }
@@ -230,9 +230,7 @@ export default function DateAppointment() {
                 />
             </div>
             <div className="flex justify-end bottom-0 mt-10 ">
-                <button className="flex w-[174px] h-[56px] rounded-[16px] text-gray-400 py-3 px-4 bg-[#90B0D8] justify-center items-center shadow-lg right-0 bottom-0 mr-2 mb-2" onClick={handleMakeAppointment}>
-                    <div className="text-[#14235C] text-[20px] sm:text-[20px] tracking-wide">Continue</div>
-                </button>
+                <Button onClick={handleMakeAppointment} variant="primary">Continue</Button>
             </div>
         </div>
     )

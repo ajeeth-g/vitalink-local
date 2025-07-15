@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui";
-import { Icon } from "@/components/widgets";
 
 interface AppointmentButtonsProps {
     onToCome: () => void;
@@ -20,7 +19,7 @@ export default function AppointmentButtons({ onToCome, onPassed, onMakeAppointme
                     <div className="w-[24px] h-[24px]">
                         <img src="/plus.svg" alt="Date Icon" />
                     </div>
-                    <div className="w-[166px] h-[20px] text-white text-[16px] font-[500]">
+                    <div onClick={onMakeAppointment} className="w-[166px] h-[20px] text-white text-[16px] font-[500]">
                         Make an appointment
                     </div>
                 </button>
