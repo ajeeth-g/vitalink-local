@@ -41,25 +41,21 @@ export const ChipGroup: React.FC<ChipGroupProps> = ({
   };
 
   return (
-    <div className={`mb-4 ${className}`}>
+    <div className={`mb-4 w-full ${className}`}>
       {label && (
         <label className="block text-slate-700 text-lg font-normal mb-4">
           {label}
         </label>
       )}
-      
-      <div
-        className={`flex flex-wrap gap-3 mb-2 ${
-          direction === "column" ? "flex-col" : ""
-        }`}
-      >
+
+      <div className={`flex ${direction === "column" ? "flex-col gap-2" : "flex-wrap gap-3"} w-full`}>
         {items.map((item) => (
           <Chip
             key={item}
             value={item}
             selected={isSelected(item)}
             onClick={onSelect}
-            className={chipClassName}
+            className={`w-full sm:w-auto ${chipClassName}`}
           >
             {item}
           </Chip>

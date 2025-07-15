@@ -135,7 +135,7 @@ console.log(formData)
               onChange={handleFileChange}
               accept=".pdf,.jpg,.png,.doc,.docx"
             />
-            <span className="text-blue-900 font-medium flex justify-center items-center gap-2">
+            <span className="text-blue-900 font-medium flex justify-center items-center truncate gap-2">
               Upload a file or photo
               <Upload size={18} className="text-blue-900" />
             </span>

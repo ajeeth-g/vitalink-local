@@ -14,7 +14,7 @@ input[type="number"] {
 
 @layer base {
     html {
-        font-family: 'Roboto', sans-serif;
+        font-family: 'Inter', sans-serif;
     }
     
     h1 {

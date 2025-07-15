@@ -22,7 +22,7 @@ export default function Register() {
 
         setTimeout(() => {
             setIsRegisterBtnLoading(false);
-            navigate('/verify-otp', { state: { redirectTo: '/dashboard'}});
+            navigate('/verify-otp', { state: { redirectTo: '/registered'}});
         }, 2000);
     }
 

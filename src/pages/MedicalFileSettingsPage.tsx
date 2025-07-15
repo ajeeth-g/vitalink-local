@@ -112,36 +112,36 @@ export default function MedicalFileSettingsPage() {
   ];
 
   const medicalFields = [
-    { label: "Blood group:", value: "A+", icon: "/public/bloodGroup.svg" },
+    { label: "Blood group:", value: "A+", icon: "/bloodGroup.svg" },
     {
       label: "Chronic viral infections (including HIV)",
       value: "Not communicated",
-      icon: "/public/viralHiv.png",
+      icon: "/viralHiv.png",
     },
     {
       label: "Is taking antiretroviral therapy (ART)",
       value: "Not communicated",
-      icon: "/public/artVirus.svg",
+      icon: "/artVirus.svg",
     },
     {
       label: "Allergies",
       value: "Not communicated",
-      icon: "/public/allergies.svg",
+      icon: "/allergies.svg",
     },
     {
       label: "Treatment",
       value: "Not communicated",
-      icon: "/public/bandage.png",
+      icon: "/bandage.png",
     },
     {
       label: "Social factors",
       value: "Not communicated",
-      icon: "/public/smoke.svg",
+      icon: "/smoke.svg",
     },
     {
       label: "Past surgeries",
       value: "Not communicated",
-      icon: "/public/sissors.png",
+      icon: "/sissors.png",
     },
   ];
 
@@ -185,10 +185,10 @@ export default function MedicalFileSettingsPage() {
       </div>
 
       <div className="space-y-6">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <ProfileAvatar imageUrl={avatar} onEditClick={handleEditClick} />
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 text-center sm:text-left">
               <p className="text-xl font-normal">Ismael Diallo</p>
               <p className="text-xs text-[#93AFA8]">
                 07/03/1990 (34 years old) male
@@ -196,34 +196,40 @@ export default function MedicalFileSettingsPage() {
             </div>
           </div>
 
-          <button
-            onClick={toggleDrawer}
-            className="p-2 hover:bg-gray-200 hover:cursor-pointer rounded-full transition-colors"
-            aria-label="Open settings"
-          >
-            <img src="/settings.svg" alt="settings icon" className="w-6 h-6" />
-          </button>
+          <div className="flex sm:block justify-center">
+            <button
+              onClick={toggleDrawer}
+              className="p-2 hover:bg-gray-200 hover:cursor-pointer rounded-full transition-colors"
+              aria-label="Open settings"
+            >
+              <img
+                src="/settings.svg"
+                alt="settings icon"
+                className="w-6 h-6"
+              />
+            </button>
+          </div>
         </div>
 
         <Card>
-          <h2 className="text-lg font-semibold mb-4 text-[#14235C]">
+          <h2 className="text-lg font-medium text-center lg:text-start mb-4">
             Personal data:
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[#14235C]">
-            <InfoCardItem icon="/public/userCard.svg" label="NIN 09612675" />
+            <InfoCardItem icon="/userCard.svg" label="NIN 09612675" />
 
-            <InfoCardItem icon="/public/pen.svg" label="+221 490 388 038" />
+            <InfoCardItem icon="/pen.svg" label="+221 490 388 038" />
 
             <InfoCardItem
-              icon="/public/globe.svg"
+              icon="/globe.svg"
               label="Languages"
               action={
-                <div className="flex gap-4 ml-4">
-                  <button className="px-4 py-1 rounded-full border-2 text-sm border-[#BFD4E9] bg-[#BFD4E9]">
+                <div className="flex flex-wrap justify-center lg:justify-start items-center gap-2 lg:gap-4">
+                  <button className="px-4 py-1 rounded-full border-2 text-sm border-[#BFD4E9] bg-[#BFD4E9] whitespace-nowrap">
                     French
                   </button>
-                  <button className="px-4 py-1 rounded-full border-2 text-sm border-[#BFD4E9] bg-[#BFD4E9]">
+                  <button className="px-4 py-1 rounded-full border-2 text-sm border-[#BFD4E9] bg-[#BFD4E9] whitespace-nowrap">
                     Soussou
                   </button>
                 </div>
@@ -231,21 +237,21 @@ export default function MedicalFileSettingsPage() {
             />
 
             <InfoCardItem
-              icon="/public/mail.svg"
+              icon="/mail.svg"
               label="ismael.diallo@gmail.com"
             />
 
             <InfoCardItem
-              icon="/public/locatiom.svg"
+              icon="/locatiom.svg"
               label="Colonel Tiegboro Avenue, Kaloum District, Conakry, Guinea"
             />
           </div>
         </Card>
 
         <Card>
-          <h2 className="text-lg font-semibold mb-6">Medical Information:</h2>
+          <h2 className="text-lg text-center lg:text-start font-medium mb-6">Medical Information:</h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center md:items-start gap-8">
             {medicalFields.map((item, i) => (
               <MedicalInfoItem
                 key={i}
@@ -255,9 +261,9 @@ export default function MedicalFileSettingsPage() {
               />
             ))}
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col items-center lg:items-start gap-2">
               <div className="flex items-center gap-2">
-                <img src="/public/fileList.svg" alt="" className="w-4 h-4" />
+                <img src="/fileList.svg" alt="" className="w-4 h-4" />
                 <span className="text-sm">Medical history</span>
               </div>
               <FileDownloadItem
@@ -266,9 +272,9 @@ export default function MedicalFileSettingsPage() {
               />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col items-center lg:items-start gap-2">
               <div className="flex items-center gap-2">
-                <img src="/public/injection.svg" alt="" className="w-4 h-4" />
+                <img src="/injection.svg" alt="" className="w-4 h-4" />
                 <span className="text-sm">Vaccinations</span>
               </div>
               <VaccinationTags vaccines={vaccinations} />
@@ -278,7 +284,7 @@ export default function MedicalFileSettingsPage() {
 
         <div className="flex justify-end">
           <button className="bg-[#BFD4E9] text-[#14235C] font-medium text-lg border-2 border-[#BFD4E9] hover:shadow-lg flex items-center justify-center gap-1 cursor-pointer px-8 py-2 rounded-xl transition-all duration-300">
-            <img src="/public/pen.svg" alt="edit" className="w-6 h-6" />
+            <img src="/pen.svg" alt="edit" className="w-6 h-6" />
             Modifier
           </button>
         </div>
