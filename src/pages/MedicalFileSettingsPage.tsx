@@ -112,36 +112,36 @@ export default function MedicalFileSettingsPage() {
   ];
 
   const medicalFields = [
-    { label: "Blood group:", value: "A+", icon: "/public/bloodGroup.svg" },
+    { label: "Blood group:", value: "A+", icon: "/bloodGroup.svg" },
     {
       label: "Chronic viral infections (including HIV)",
       value: "Not communicated",
-      icon: "/public/viralHiv.png",
+      icon: "/viralHiv.png",
     },
     {
       label: "Is taking antiretroviral therapy (ART)",
       value: "Not communicated",
-      icon: "/public/artVirus.svg",
+      icon: "/artVirus.svg",
     },
     {
       label: "Allergies",
       value: "Not communicated",
-      icon: "/public/allergies.svg",
+      icon: "/allergies.svg",
     },
     {
       label: "Treatment",
       value: "Not communicated",
-      icon: "/public/bandage.png",
+      icon: "/bandage.png",
     },
     {
       label: "Social factors",
       value: "Not communicated",
-      icon: "/public/smoke.svg",
+      icon: "/smoke.svg",
     },
     {
       label: "Past surgeries",
       value: "Not communicated",
-      icon: "/public/sissors.png",
+      icon: "/sissors.png",
     },
   ];
 
@@ -211,12 +211,12 @@ export default function MedicalFileSettingsPage() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[#14235C]">
-            <InfoCardItem icon="/public/userCard.svg" label="NIN 09612675" />
+            <InfoCardItem icon="/userCard.svg" label="NIN 09612675" />
 
-            <InfoCardItem icon="/public/pen.svg" label="+221 490 388 038" />
+            <InfoCardItem icon="/pen.svg" label="+221 490 388 038" />
 
             <InfoCardItem
-              icon="/public/globe.svg"
+              icon="/globe.svg"
               label="Languages"
               action={
                 <div className="flex gap-4 ml-4">
@@ -231,12 +231,12 @@ export default function MedicalFileSettingsPage() {
             />
 
             <InfoCardItem
-              icon="/public/mail.svg"
+              icon="/mail.svg"
               label="ismael.diallo@gmail.com"
             />
 
             <InfoCardItem
-              icon="/public/locatiom.svg"
+              icon="/locatiom.svg"
               label="Colonel Tiegboro Avenue, Kaloum District, Conakry, Guinea"
             />
           </div>
@@ -257,7 +257,7 @@ export default function MedicalFileSettingsPage() {
 
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
-                <img src="/public/fileList.svg" alt="" className="w-4 h-4" />
+                <img src="/fileList.svg" alt="" className="w-4 h-4" />
                 <span className="text-sm">Medical history</span>
               </div>
               <FileDownloadItem
@@ -268,7 +268,7 @@ export default function MedicalFileSettingsPage() {
 
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
-                <img src="/public/injection.svg" alt="" className="w-4 h-4" />
+                <img src="/injection.svg" alt="" className="w-4 h-4" />
                 <span className="text-sm">Vaccinations</span>
               </div>
               <VaccinationTags vaccines={vaccinations} />
@@ -278,7 +278,7 @@ export default function MedicalFileSettingsPage() {
 
         <div className="flex justify-end">
           <button className="bg-[#BFD4E9] text-[#14235C] font-medium text-lg border-2 border-[#BFD4E9] hover:shadow-lg flex items-center justify-center gap-1 cursor-pointer px-8 py-2 rounded-xl transition-all duration-300">
-            <img src="/public/pen.svg" alt="edit" className="w-6 h-6" />
+            <img src="/pen.svg" alt="edit" className="w-6 h-6" />
             Modifier
           </button>
         </div>
